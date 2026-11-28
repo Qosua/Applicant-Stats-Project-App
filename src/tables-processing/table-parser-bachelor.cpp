@@ -18,8 +18,8 @@ void TableParserBachelor::parseTable()
 
     readColumnNamesFromDB();
 
-    QHash<int, Applicant> tempHash;
-    int applicantId = 0;
+    QHash<QString, Applicant> tempHash;
+    QString applicantId = 0;
 
     int rowsTotal = 0;
     int rowsNotAdmitted = 0;
@@ -44,7 +44,7 @@ void TableParserBachelor::parseTable()
         }
 
         if (ParseResult res = getValueInTable(i, "Уникальный код"); res.has_value())
-            applicantId = res.value().toInt();
+            applicantId = res.value().toString();
         else {
             reportError(i, "Уникальный код", res.error());
             rowsSkipped += 1;

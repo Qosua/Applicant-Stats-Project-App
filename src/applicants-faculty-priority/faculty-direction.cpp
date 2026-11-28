@@ -1,76 +1,76 @@
 #include "faculty-direction.h"
 
-const QString& FacultyDirection::name() const
+const QString& FacultyDirection::name() const noexcept
 {
     return m_name;
 }
 
-void FacultyDirection::setName(const QString& newName)
+void FacultyDirection::setName(const QString& newName) noexcept
 {
     m_name = newName;
 }
 
-const QString& FacultyDirection::division() const
+const QString& FacultyDirection::division() const noexcept
 {
     return m_division;
 }
 
-void FacultyDirection::setDivision(const QString& newName)
+void FacultyDirection::setDivision(const QString& newName) noexcept
 {
     m_division = newName;
 }
 
-int FacultyDirection::capacity() const
+uint32_t FacultyDirection::capacity() const noexcept
 {
     return m_capacity;
 }
 
-void FacultyDirection::setCapacity(int newCapacity)
+void FacultyDirection::setCapacity(uint32_t newCapacity) noexcept
 {
     m_capacity = newCapacity;
 }
 
-const QString& FacultyDirection::code() const
+const QString& FacultyDirection::code() const noexcept
 {
     return m_code;
 }
 
-void FacultyDirection::setCode(const QString& newCode)
+void FacultyDirection::setCode(const QString& newCode) noexcept
 {
     m_code = newCode;
 }
 
-const StudyForm& FacultyDirection::studyForm() const
+const StudyForm& FacultyDirection::studyForm() const noexcept
 {
     return m_studyForm;
 }
 
-void FacultyDirection::setStudyForm(const StudyForm& newStudyForm)
+void FacultyDirection::setStudyForm(const StudyForm& newStudyForm) noexcept
 {
     m_studyForm = newStudyForm;
 }
 
-const StudyType& FacultyDirection::studyType() const
+const StudyType& FacultyDirection::studyType() const noexcept
 {
     return m_studyType;
 }
 
-void FacultyDirection::setStudyType(const StudyType& newType)
+void FacultyDirection::setStudyType(const StudyType& newType) noexcept
 {
     m_studyType = newType;
 }
 
-const QList<QPair<PriorityInfo, Applicant>>& FacultyDirection::pool() const
+const QList<QPair<PriorityInfo, Applicant>>& FacultyDirection::pool() const noexcept
 {
     return m_pool;
 }
 
-void FacultyDirection::setPool(const QList<QPair<PriorityInfo, Applicant>>& newPool)
+void FacultyDirection::setPool(const QList<QPair<PriorityInfo, Applicant>>& newPool) noexcept
 {
     m_pool = newPool;
 }
 
-void FacultyDirection::addToPool(const PriorityInfo& priority, const Applicant& applicant)
+void FacultyDirection::addToPool(const PriorityInfo& priority, const Applicant& applicant) noexcept
 {
     m_pool.append({priority, applicant});
 
@@ -82,18 +82,17 @@ void FacultyDirection::addToPool(const PriorityInfo& priority, const Applicant& 
         });
 }
 
-bool FacultyDirection::isAbleToAdd(const PriorityInfo& priority) const
+bool FacultyDirection::isAbleToAdd(const PriorityInfo& priority) const noexcept
 {
     if (m_capacity <= 0)
         return false;
 
     if (m_name != priority.name() or m_code != priority.code() or m_studyForm != priority.studyForm()
         or m_studyType != priority.studyType()) {
-        // qDebug() << "PRIORITY IN WRONG GROUP" << __FILE__ << ":" << __LINE__;
         return false;
     }
 
-    if (m_pool.size() == 0)
+    if (m_capacity - m_pool.size() > 0)
         return true;
 
     // if(m_pool.first().first == priority)
@@ -105,7 +104,7 @@ bool FacultyDirection::isAbleToAdd(const PriorityInfo& priority) const
         return true;
 }
 
-QPair<PriorityInfo, Applicant*> FacultyDirection::getUnsuitableApplicant()
+QPair<PriorityInfo, Applicant*> FacultyDirection::getUnsuitableApplicant() noexcept
 {
     if (m_pool.size() > m_capacity) {
         Applicant* applicant = new Applicant;
@@ -120,12 +119,12 @@ QPair<PriorityInfo, Applicant*> FacultyDirection::getUnsuitableApplicant()
     return {PriorityInfo(), nullptr};
 }
 
-int FacultyDirection::getPoolSize() const
+uint32_t FacultyDirection::getPoolSize() const noexcept
 {
-    return m_pool.size();
+    return static_cast<uint32_t>(m_pool.size());
 }
 
-QDataStream& operator<<(QDataStream& out, const FacultyDirection& p)
+QDataStream& operator<<(QDataStream& out, const FacultyDirection& p) noexcept
 {
     out << p.m_capacity;
     out << p.m_name;
@@ -136,7 +135,7 @@ QDataStream& operator<<(QDataStream& out, const FacultyDirection& p)
     out << p.m_division;
     return out;
 }
-QDataStream& operator>>(QDataStream& in, FacultyDirection& p)
+QDataStream& operator>>(QDataStream& in, FacultyDirection& p) noexcept
 {
     in >> p.m_capacity;
     in >> p.m_name;

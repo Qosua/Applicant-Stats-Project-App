@@ -1,47 +1,47 @@
 #include "cache-manager.h"
 
-void CacheManager::init() {
-
+void CacheManager::init()
+{
     QObject::connect(this, &CacheManager::processTable, this, &CacheManager::processTableHandle);
 }
 
-void CacheManager::processTableHandle(const QString& tableName, const QVariantList& infoList) {
-
+void CacheManager::processTableHandle(const QString& tableName, const QVariantList& infoList)
+{
     qDebug() << "processTable called with:" << tableName << ":" << infoList;
 
     QDir cacheDir(AppPathsManager::cachePath);
     QList<QString> cacheEntry = cacheDir.entryList();
 
     for (const QString& entry : std::as_const(cacheEntry)) {
+        QList<QString> parts = entry.split('_');
 
-	QList<QString> parts = entry.split('_');
+        if (parts[0] != "cache" or parts[2] != tableNameInCache(tableName, infoList))
+            continue;
 
-	if (parts[0] != "cache" or parts[2] != tableNameInCache(tableName, infoList))
-	    continue;
-
-	if (parts[1] == tableLastChangeDate(tableName)) {
-
-	    auto data = loadCache(tableName, infoList);
-	    emit sendProceededData(data);
-	    return;
-	}
+        if (parts[1] == tableLastChangeDate(tableName)) {
+            auto data = loadCache(tableName, infoList);
+            emit sendProceededData(data);
+            return;
+        }
     }
 
     auto data = makeCache(tableName, infoList);
     emit sendProceededData(data);
 }
 
-std::shared_ptr<QList<FacultyDirection>> CacheManager::loadCache(const QString& tableName, const QVariantList& infoList) {
+std::shared_ptr<QList<FacultyDirection>> CacheManager::loadCache(const QString& tableName, const QVariantList& infoList)
+{
     emit waitForFinish();
 
     auto data = std::make_shared<QList<FacultyDirection>>();
 
-    QFile file(AppPathsManager::cachePath + +"/cache_" + tableLastChangeDate(tableName) + "_"
-               + tableNameInCache(tableName, infoList));
+    QFile file(
+        AppPathsManager::cachePath + +"/cache_" + tableLastChangeDate(tableName) + "_"
+        + tableNameInCache(tableName, infoList));
 
     if (!file.open(QIODevice::ReadOnly)) {
-	qCritical() << file.errorString();
-	return nullptr;
+        qCritical() << file.errorString();
+        return nullptr;
     }
 
     QDataStream stream(&file);
@@ -53,7 +53,8 @@ std::shared_ptr<QList<FacultyDirection>> CacheManager::loadCache(const QString& 
     return data;
 }
 
-std::shared_ptr<QList<FacultyDirection>> CacheManager::makeCache(const QString& tableName, const QVariantList& infoList) {
+std::shared_ptr<QList<FacultyDirection>> CacheManager::makeCache(const QString& tableName, const QVariantList& infoList)
+{
     emit waitForFinish();
 
     const QString& entryCommisionName = infoList[0].toString();
@@ -71,7 +72,7 @@ std::shared_ptr<QList<FacultyDirection>> CacheManager::makeCache(const QString& 
         = parserBachelor.getApplicants(ApplicantsFilterFlags::AdmissionsTrue, StudyType::NonBudget);
 
     magicHatBachelor.setKCPFromDB(entryCommisionName, isBachelor, year);
-    magicHatBachelor.setApplicantsList(applicantsList);
+    magicHatBachelor.setApplicantsList(std::move(applicantsList));
 
     magicHatBachelor.startPriorityRoundSimulation();
     magicHatBachelor.rebalanceBudgetaryPlaces();
@@ -85,15 +86,16 @@ std::shared_ptr<QList<FacultyDirection>> CacheManager::makeCache(const QString& 
     return data;
 }
 
-void CacheManager::saveCache(const std::shared_ptr<QList<FacultyDirection>>& data,
-                             const QString& tableName, const QVariantList& infoList) {
-
-    QFile file(AppPathsManager::cachePath + "/cache_" + tableLastChangeDate(tableName) + "_"
-               + tableNameInCache(tableName, infoList));
+void CacheManager::saveCache(
+    const std::shared_ptr<QList<FacultyDirection>>& data, const QString& tableName, const QVariantList& infoList)
+{
+    QFile file(
+        AppPathsManager::cachePath + "/cache_" + tableLastChangeDate(tableName) + "_"
+        + tableNameInCache(tableName, infoList));
 
     if (!file.open(QIODevice::WriteOnly)) {
-	qCritical() << file.errorString();
-	return;
+        qCritical() << file.errorString();
+        return;
     }
 
     QDataStream stream(&file);
@@ -104,8 +106,8 @@ void CacheManager::saveCache(const std::shared_ptr<QList<FacultyDirection>>& dat
     file.close();
 }
 
-QString CacheManager::tableNameInCache(const QString& tableName, const QVariantList& infoList) {
-
+QString CacheManager::tableNameInCache(const QString& tableName, const QVariantList& infoList)
+{
     QString tempName = tableName;
     tempName.replace(" ", "%");
     tempName.replace("_", "%");
@@ -116,8 +118,8 @@ QString CacheManager::tableNameInCache(const QString& tableName, const QVariantL
     return tempName;
 }
 
-QString CacheManager::tableLastChangeDate(const QString& tableName) {
-
+QString CacheManager::tableLastChangeDate(const QString& tableName)
+{
     QFileInfo fileInfo(AppPathsManager::tablesStoragePath + "/" + tableName);
     const QString stringDateTime = fileInfo.lastModified().toString("yyyy-MM-dd-hh-mm-ss");
     return stringDateTime;

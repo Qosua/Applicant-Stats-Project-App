@@ -14,15 +14,15 @@ QList<Applicant> MagicHat::applicantsList() const
 
 void MagicHat::setApplicantsList(std::shared_ptr<QList<Applicant>> newApplicantsList)
 {
-    m_applicantsList = newApplicantsList;
     m_applicantsListCopy = std::make_shared<QList<Applicant>>(*newApplicantsList);
+    m_applicantsList = std::move(newApplicantsList);
 }
 
 void MagicHat::startPriorityRoundSimulation()
 {
     QList<Applicant> applicantsList;
 
-    for (auto& elem : *m_applicantsList) {
+    for (const auto& elem : std::as_const(*m_applicantsList)) {
         Applicant tempApplicant = elem;
         tempApplicant.clearPriorities();
 
@@ -50,16 +50,14 @@ void MagicHat::startPriorityRoundSimulation()
 
         bool deletePriority = true;
         for (int j = 0; j < m_facultyCells->size(); ++j) {
-            FacultyDirection* facultyCell = &(*m_facultyCells)[j];
-
-            if (facultyCell->isAbleToAdd(priority)) {
+            if ((*m_facultyCells)[j].isAbleToAdd(priority)) {
                 deletePriority = false;
 
                 applicant->deleteFirstPriority();
-                facultyCell->addToPool(priority, *applicant);
+                (*m_facultyCells)[j].addToPool(priority, *applicant);
                 applicantsList.removeOne(*applicant);
 
-                QPair<PriorityInfo, Applicant*> unsuitable = facultyCell->getUnsuitableApplicant();
+                QPair<PriorityInfo, Applicant*> unsuitable = (*m_facultyCells)[j].getUnsuitableApplicant();
 
                 if (unsuitable.second != nullptr) {
                     unsuitable.second->addPriority(unsuitable.first);

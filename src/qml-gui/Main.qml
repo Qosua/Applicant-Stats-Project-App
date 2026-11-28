@@ -9,8 +9,11 @@ Window {
 
     property int currentPageIndex: 0
 
-    width: 1280; minimumWidth: 720
-    height: 720; minimumHeight: 480
+    width: Screen.desktopAvailableWidth * 0.85; minimumWidth: 720;
+    height: Screen.desktopAvailableHeight * 0.85; minimumHeight: 480;
+
+    x: (Screen.desktopAvailableWidth - width) / 2
+    y: (Screen.desktopAvailableHeight - height) / 2
 
     visible: true
     color: Colors.backgroundColor

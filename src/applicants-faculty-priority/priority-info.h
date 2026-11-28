@@ -9,62 +9,62 @@ class PriorityInfo
 public:
     PriorityInfo() noexcept = default;
 
-    bool operator==(const PriorityInfo& copy) const;
-    bool operator!=(const PriorityInfo& copy) const;
-    bool operator<(const PriorityInfo& copy) const;
-    bool operator>(const PriorityInfo& copy) const;
-    bool operator<=(const PriorityInfo& copy) const;
-    bool operator>=(const PriorityInfo& copy) const;
+    [[nodiscard]] bool operator==(const PriorityInfo& copy) const noexcept;
+    [[nodiscard]] bool operator!=(const PriorityInfo& copy) const noexcept;
+    [[nodiscard]] bool operator<(const PriorityInfo& copy) const noexcept;
+    [[nodiscard]] bool operator>(const PriorityInfo& copy) const noexcept;
+    [[nodiscard]] bool operator<=(const PriorityInfo& copy) const noexcept;
+    [[nodiscard]] bool operator>=(const PriorityInfo& copy) const noexcept;
 
-    [[nodiscard]] int egeScore() const;
-    void setEgeScore(int newEgeScore);
+    [[nodiscard]] uint32_t egeScore() const noexcept;
+    void setEgeScore(uint32_t newEgeScore) noexcept;
 
-    [[nodiscard]] int egeAdditionalScore() const;
-    void setEgeAdditionalScore(int newEgeAdditionalScore);
+    [[nodiscard]] uint32_t egeAdditionalScore() const noexcept;
+    void setEgeAdditionalScore(uint32_t newEgeAdditionalScore) noexcept;
 
-    [[nodiscard]] int priorityNumber() const;
-    void setPriorityNumber(int newPriorityNumber);
+    [[nodiscard]] uint32_t priorityNumber() const noexcept;
+    void setPriorityNumber(uint32_t newPriorityNumber) noexcept;
 
-    [[nodiscard]] const QString& code() const;
-    void setCode(const QString& newCode);
+    [[nodiscard]] const QString& code() const noexcept;
+    void setCode(const QString& newCode) noexcept;
 
-    [[nodiscard]] const QString& name() const;
-    void setName(const QString& newName);
+    [[nodiscard]] const QString& name() const noexcept;
+    void setName(const QString& newName) noexcept;
 
-    [[nodiscard]] const QList<int>& subjectScores() const;
-    void setSubjectScores(const QList<int>& newSubjectScores);
-    void addSubject(int score);
+    [[nodiscard]] const QList<uint32_t>& subjectScores() const noexcept;
+    void setSubjectScores(const QList<uint32_t>& newSubjectScores) noexcept;
+    void addSubject(uint32_t score) noexcept;
 
-    [[nodiscard]] int id() const;
-    void setId(int newId);
+    [[nodiscard]] QString id() const noexcept;
+    void setId(QString newId) noexcept;
 
-    [[nodiscard]] bool admissionFlag() const;
-    void setAdmissionFlag(bool newAdmissionsFlag);
+    [[nodiscard]] bool admissionFlag() const noexcept;
+    void setAdmissionFlag(bool newAdmissionsFlag) noexcept;
 
-    [[nodiscard]] bool isBVI() const;
-    void setIsBVI(bool newIsBVI);
+    [[nodiscard]] bool isBVI() const noexcept;
+    void setIsBVI(bool newIsBVI) noexcept;
 
-    [[nodiscard]] const QString& division() const;
-    void setDivision(const QString& newDivision);
+    [[nodiscard]] const QString& division() const noexcept;
+    void setDivision(const QString& newDivision) noexcept;
 
-    [[nodiscard]] StudyForm studyForm() const;
-    void setStudyForm(const StudyForm& newStudyForm);
+    [[nodiscard]] StudyForm studyForm() const noexcept;
+    void setStudyForm(const StudyForm& newStudyForm) noexcept;
 
-    [[nodiscard]] StudyType studyType() const;
-    void setStudyType(const StudyType& newType);
+    [[nodiscard]] StudyType studyType() const noexcept;
+    void setStudyType(const StudyType& newType) noexcept;
 
-    friend QDataStream& operator<<(QDataStream& out, const PriorityInfo& p);
-    friend QDataStream& operator>>(QDataStream& in, PriorityInfo& p);
+    friend QDataStream& operator<<(QDataStream& out, const PriorityInfo& p) noexcept;
+    friend QDataStream& operator>>(QDataStream& in, PriorityInfo& p) noexcept;
 
 private:
-    int m_id;
-    int m_egeScore;
-    int m_egeAdditionalScore;
-    int m_priorityNumber;
+    QString m_id;
+    uint32_t m_egeScore;
+    uint32_t m_egeAdditionalScore;
+    uint32_t m_priorityNumber;
     QString m_code;
     QString m_name;
     QString m_division;
-    QList<int> m_subjectScores;
+    QList<uint32_t> m_subjectScores;
     bool m_admissionFlag;
     bool m_isBVI;
     StudyForm m_studyForm = StudyForm::Uninitialized; // Personal, Personal-NotPersonal,...

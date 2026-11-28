@@ -1,26 +1,26 @@
 #include "applicant.h"
 
-int Applicant::id() const
+QString Applicant::id() const noexcept
 {
     return m_id;
 }
 
-void Applicant::setId(int newId)
+void Applicant::setId(QString newId) noexcept
 {
     m_id = newId;
 }
 
-const QList<PriorityInfo>& Applicant::priorities()
+const QList<PriorityInfo>& Applicant::priorities() const noexcept
 {
     return m_priorities;
 }
 
-void Applicant::setPriorities(const QList<PriorityInfo>& newPriorities)
+void Applicant::setPriorities(const QList<PriorityInfo>& newPriorities) noexcept
 {
     m_priorities = newPriorities;
 }
 
-void Applicant::addPriority(const PriorityInfo& info)
+void Applicant::addPriority(const PriorityInfo& info) noexcept
 {
     m_priorities.append(info);
 
@@ -41,7 +41,7 @@ void Applicant::addPriority(const PriorityInfo& info)
     });
 }
 
-void Applicant::deletePriority(StudyType flag)
+void Applicant::deletePriority(StudyType flag) noexcept
 {
     for (int i = 0; i < m_priorities.size(); ++i) {
         if (m_priorities[i].studyType() == flag) {
@@ -51,47 +51,47 @@ void Applicant::deletePriority(StudyType flag)
     }
 }
 
-void Applicant::deleteFirstPriority()
+void Applicant::deleteFirstPriority() noexcept
 {
     m_priorities.removeFirst();
 }
 
-void Applicant::clearPriorities()
+void Applicant::clearPriorities() noexcept
 {
     m_priorities.clear();
 }
 
-const QString& Applicant::phoneNumber() const
+const QString& Applicant::phoneNumber() const noexcept
 {
     return m_phoneNumber;
 }
 
-void Applicant::setPhoneNumber(const QString& newPhoneNumber)
+void Applicant::setPhoneNumber(const QString& newPhoneNumber) noexcept
 {
     m_phoneNumber = newPhoneNumber;
 }
 
-const QString& Applicant::email() const
+const QString& Applicant::email() const noexcept
 {
     return m_email;
 }
 
-void Applicant::setEmail(const QString& newEmail)
+void Applicant::setEmail(const QString& newEmail) noexcept
 {
     m_email = newEmail;
 }
 
-const QString& Applicant::FIO() const
+const QString& Applicant::FIO() const noexcept
 {
     return m_FIO;
 }
 
-void Applicant::setFIO(const QString& newFIO)
+void Applicant::setFIO(const QString& newFIO) noexcept
 {
     m_FIO = newFIO;
 }
 
-QDataStream& operator<<(QDataStream& out, const Applicant& p)
+QDataStream& operator<<(QDataStream& out, const Applicant& p) noexcept
 {
     out << p.m_id;
     out << p.m_priorities;
@@ -102,7 +102,7 @@ QDataStream& operator<<(QDataStream& out, const Applicant& p)
     return out;
 }
 
-QDataStream& operator>>(QDataStream& in, Applicant& p)
+QDataStream& operator>>(QDataStream& in, Applicant& p) noexcept
 {
     in >> p.m_id;
     in >> p.m_priorities;
@@ -112,7 +112,7 @@ QDataStream& operator>>(QDataStream& in, Applicant& p)
     return in;
 }
 
-bool Applicant::operator==(const Applicant& copy) const
+bool Applicant::operator==(const Applicant& copy) const noexcept
 {
     if ((m_id == copy.m_id) and (m_priorities == copy.m_priorities) and (m_FIO == copy.m_FIO)
         and (m_email == copy.m_email) and (m_phoneNumber == copy.m_phoneNumber))

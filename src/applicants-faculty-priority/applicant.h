@@ -10,32 +10,32 @@ class Applicant
 public:
     Applicant() noexcept = default;
 
-    bool operator==(const Applicant& copy) const;
+    bool operator==(const Applicant& copy) const noexcept;
 
-    [[nodiscard]] const QList<PriorityInfo>& priorities();
-    void setPriorities(const QList<PriorityInfo>& newPriorities);
-    void addPriority(const PriorityInfo& info);
-    void deletePriority(StudyType flag);
-    void deleteFirstPriority();
-    void clearPriorities();
+    [[nodiscard]] const QList<PriorityInfo>& priorities() const noexcept;
+    void setPriorities(const QList<PriorityInfo>& newPriorities) noexcept;
+    void addPriority(const PriorityInfo& info) noexcept;
+    void deletePriority(StudyType flag) noexcept;
+    void deleteFirstPriority() noexcept;
+    void clearPriorities() noexcept;
 
-    [[nodiscard]] int id() const;
-    void setId(int newId);
+    [[nodiscard]] QString id() const noexcept;
+    void setId(QString newId) noexcept;
 
-    [[nodiscard]] const QString& phoneNumber() const;
-    void setPhoneNumber(const QString& newPhoneNumber);
+    [[nodiscard]] const QString& phoneNumber() const noexcept;
+    void setPhoneNumber(const QString& newPhoneNumber) noexcept;
 
-    [[nodiscard]] const QString& email() const;
-    void setEmail(const QString& newEmail);
+    [[nodiscard]] const QString& email() const noexcept;
+    void setEmail(const QString& newEmail) noexcept;
 
-    [[nodiscard]] const QString& FIO() const;
-    void setFIO(const QString& newFIO);
+    [[nodiscard]] const QString& FIO() const noexcept;
+    void setFIO(const QString& newFIO) noexcept;
 
-    friend QDataStream& operator<<(QDataStream& out, const Applicant& p);
-    friend QDataStream& operator>>(QDataStream& in, Applicant& p);
+    friend QDataStream& operator<<(QDataStream& out, const Applicant& p) noexcept;
+    friend QDataStream& operator>>(QDataStream& in, Applicant& p) noexcept;
 
 private:
-    int m_id;
+    QString m_id;
     QList<PriorityInfo> m_priorities;
     QString m_phoneNumber;
     QString m_email;

@@ -15,7 +15,7 @@ public:
     void setName(const QString& newName) noexcept;
 
     [[nodiscard]] const QString& division() const noexcept;
-    void setDivision(const QString& newName) noexcept;
+    void setDivision(const QString& newDivision) noexcept;
 
     [[nodiscard]] uint32_t capacity() const noexcept;
     void setCapacity(uint32_t newCapacity) noexcept;
@@ -43,7 +43,7 @@ public:
     friend QDataStream& operator>>(QDataStream& in, FacultyDirection& p) noexcept;
 
 private:
-    uint32_t m_capacity;
+    uint32_t m_capacity = 0;
     QString m_division;
     QString m_name;
     QString m_code;

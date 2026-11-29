@@ -24,7 +24,8 @@ void Applicant::addPriority(const PriorityInfo& info) noexcept
 {
     m_priorities.append(info);
 
-    std::sort(m_priorities.begin(), m_priorities.end(), [](const PriorityInfo& info1, const PriorityInfo& info2) {
+    std::sort(m_priorities.begin(), m_priorities.end(), [](const PriorityInfo& info1, const PriorityInfo& info2)
+    {
         if ((info1.studyType() == StudyType::Budget or info1.studyType() == StudyType::NonBudget)
             and (info2.studyType() != StudyType::Budget and info2.studyType() != StudyType::NonBudget))
             return false;
@@ -43,8 +44,10 @@ void Applicant::addPriority(const PriorityInfo& info) noexcept
 
 void Applicant::deletePriority(StudyType flag) noexcept
 {
-    for (int i = 0; i < m_priorities.size(); ++i) {
-        if (m_priorities[i].studyType() == flag) {
+    for (int i = 0; i < m_priorities.size(); ++i)
+    {
+        if (m_priorities[i].studyType() == flag)
+        {
             m_priorities.removeOne(m_priorities[i]);
             --i;
         }
@@ -53,7 +56,8 @@ void Applicant::deletePriority(StudyType flag) noexcept
 
 void Applicant::deleteFirstPriority() noexcept
 {
-    m_priorities.removeFirst();
+    if (!m_priorities.isEmpty())
+        m_priorities.removeFirst();
 }
 
 void Applicant::clearPriorities() noexcept
@@ -114,9 +118,11 @@ QDataStream& operator>>(QDataStream& in, Applicant& p) noexcept
 
 bool Applicant::operator==(const Applicant& copy) const noexcept
 {
-    if ((m_id == copy.m_id) and (m_priorities == copy.m_priorities) and (m_FIO == copy.m_FIO)
-        and (m_email == copy.m_email) and (m_phoneNumber == copy.m_phoneNumber))
-        return true;
-    else
-        return false;
+    return (
+        m_id == copy.m_id and
+        m_priorities == copy.m_priorities and
+        m_FIO == copy.m_FIO and
+        m_email == copy.m_email and
+        m_phoneNumber == copy.m_phoneNumber
+    );
 }

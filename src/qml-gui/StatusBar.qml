@@ -33,9 +33,11 @@ Rectangle {
             font.pointSize: 11
             text: (arr.length && arr[arr.length - 1] !== "" ? "Таблица: " + arr[arr.length - 1] : "Файл не выбран")
         }
+
         Item {
             Layout.fillWidth: true
         }
+
         Rectangle {
             Layout.preferredHeight: parent.height
             Layout.preferredWidth: parent.width / 4.6
@@ -52,6 +54,7 @@ Rectangle {
                     text: progressHandler.processName
                     visible: progressHandler.active
                 }
+
                 Rectangle {
                     Layout.alignment: Qt.AlignVCenter
                     Layout.fillWidth: true
@@ -66,9 +69,11 @@ Rectangle {
                         color: Colors.accentColor
                         height: parent.height
                         radius: parent.height
+                        visible: progressHandler.active
                         width: parent.width * progressHandler.progress
                     }
                 }
+
                 Text {
                     Layout.alignment: Qt.AlignVCenter
                     color: Colors.textMutedColor
@@ -78,9 +83,11 @@ Rectangle {
                 }
             }
         }
+
         Item {
             Layout.fillWidth: true
         }
+
         Text {
             Layout.preferredWidth: parent.width / 5
             color: Colors.textSecondaryColor
@@ -90,4 +97,3 @@ Rectangle {
         }
     }
 }
-

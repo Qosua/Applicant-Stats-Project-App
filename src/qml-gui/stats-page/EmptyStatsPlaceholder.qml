@@ -6,50 +6,65 @@ import ApplicantStatsProjectModule
 
 Rectangle {
     id: placeHolder
-    color: "transparent"
 
     property var payload: null
 
+    color: "transparent"
+
     Rectangle {
         anchors.centerIn: parent
-        width: 340; height: 340
-        radius: width / 2
-        color: "transparent"
         border.color: Colors.accentLightColor
         border.width: 1
+        color: "transparent"
+        height: 340
         opacity: 0.16
+        radius: width / 2
+        width: 340
 
         SequentialAnimation on scale {
             loops: Animation.Infinite
+
             NumberAnimation {
-                from: 0.94;
-                to: 1.06; duration: 2600; easing.type: Easing.InOutSine
+                duration: 2600
+                easing.type: Easing.InOutSine
+                from: 0.94
+                to: 1.06
             }
+
             NumberAnimation {
-                from: 1.06;
-                to: 0.94; duration: 2600; easing.type: Easing.InOutSine
+                duration: 2600
+                easing.type: Easing.InOutSine
+                from: 1.06
+                to: 0.94
             }
         }
     }
 
     Rectangle {
         anchors.centerIn: parent
-        width: 230; height: 230
-        radius: width / 2
-        color: "transparent"
         border.color: Colors.accentLightColor
         border.width: 1
+        color: "transparent"
+        height: 230
         opacity: 0.32
+        radius: width / 2
+        width: 230
 
         SequentialAnimation on scale {
             loops: Animation.Infinite
+
             NumberAnimation {
-                from: 1.06;
-                to: 0.94; duration: 2200; easing.type: Easing.InOutSine
+                duration: 2200
+                easing.type: Easing.InOutSine
+                from: 1.06
+                to: 0.94
             }
+
             NumberAnimation {
-                from: 0.94;
-                to: 1.06; duration: 2200; easing.type: Easing.InOutSine
+                duration: 2200
+                easing.type: Easing.InOutSine
+                from: 0.94
+                to: 1.06
             }
         }
     }
@@ -59,82 +74,106 @@ Rectangle {
         spacing: 14
 
         Rectangle {
-            Layout.preferredWidth: 100
-            Layout.preferredHeight: 100
             Layout.alignment: Qt.AlignHCenter
             Layout.bottomMargin: 10
-            radius: 22
-            color: Colors.cardColor
+            Layout.preferredHeight: 100
+            Layout.preferredWidth: 100
             border.color: Colors.borderColor
             border.width: 1
+            color: Colors.cardColor
+            radius: 22
 
             Item {
-                width: 58; height: 50
                 anchors.centerIn: parent
+                height: 50
+                width: 58
 
                 Rectangle {
-                    x: 0; width: 10; height: 20; radius: 2
+                    anchors.bottom: parent.bottom
                     color: "#3f5587"
-                    anchors.bottom: parent.bottom
+                    height: 20
+                    radius: 2
+                    width: 10
+                    x: 0
                 }
+
                 Rectangle {
-                    x: 16; width: 10; height: 34; radius: 2
+                    anchors.bottom: parent.bottom
                     color: "#556da3"
-                    anchors.bottom: parent.bottom
+                    height: 34
+                    radius: 2
+                    width: 10
+                    x: 16
                 }
+
                 Rectangle {
-                    x: 32; width: 10; height: 26; radius: 2
-                    color: 	"#6781b8"
                     anchors.bottom: parent.bottom
+                    color: "#6781b8"
+                    height: 26
+                    radius: 2
+                    width: 10
+                    x: 32
                 }
+
                 Rectangle {
-                    x: 48; width: 10; height: 44; radius: 2
+                    anchors.bottom: parent.bottom
                     color: "#8a9fcc"
-                    anchors.bottom: parent.bottom
+                    height: 44
+                    radius: 2
+                    width: 10
+                    x: 48
                 }
             }
         }
 
         Text {
             Layout.alignment: Qt.AlignHCenter
-            text: "Выберите таблицу и направление/факультет"
             color: Colors.textPrimaryColor
             font.pixelSize: 22
             font.weight: Font.Medium
+            text: "Выберите таблицу и направление/факультет"
         }
 
         Text {
             Layout.alignment: Qt.AlignHCenter
-            text: "для начала работы со статистикой"
             color: Colors.textFaintColor
             font.pixelSize: 19
+            text: "для начала работы со статистикой"
         }
 
         Rectangle {
             Layout.alignment: Qt.AlignHCenter
-            Layout.preferredWidth: 90
             Layout.preferredHeight: 1
+            Layout.preferredWidth: 90
             Layout.topMargin: 10
             color: "transparent"
+
             gradient: Gradient {
                 orientation: Gradient.Horizontal
+
                 GradientStop {
-                    position: 0.0; color: "transparent"
+                    color: "transparent"
+                    position: 0.0
                 }
+
                 GradientStop {
-                    position: 0.5; color: Colors.accentColor
+                    color: Colors.accentColor
+                    position: 0.5
                 }
+
                 GradientStop {
-                    position: 1.0; color: "transparent"
+                    color: "transparent"
+                    position: 1.0
                 }
             }
         }
+
         Text {
             Layout.alignment: Qt.AlignHCenter
             Layout.topMargin: 4
-            text: "Список доступных таблиц - слева"
-            color: 	Colors.textFaintColor
+            color: Colors.textFaintColor
             font.pixelSize: 16
+            text: "Список доступных таблиц - слева"
         }
     }
 }

@@ -38,6 +38,7 @@ Rectangle {
                 window.currentPageIndex = 0;
             }
         }
+
         PageButton {
             Layout.alignment: Qt.AlignHCenter
             Layout.preferredHeight: parent.width - (parent.innerPadding * 2)
@@ -50,9 +51,11 @@ Rectangle {
                 window.currentPageIndex = 1;
             }
         }
+
         Item {
             Layout.fillHeight: true
         }
+
         PageButton {
             Layout.alignment: Qt.AlignHCenter
             Layout.preferredHeight: parent.width - (parent.innerPadding * 2)

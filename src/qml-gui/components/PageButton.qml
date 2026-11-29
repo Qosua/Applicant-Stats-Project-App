@@ -8,6 +8,16 @@ import ApplicantStatsProjectModule
 Button {
     id: root
 
+    property color btnBackgroundColor: "transparent"
+    property color btnChoseBackgroundColor: Colors.accentColor
+    property color btnHoverBackgroundColor: Colors.surfaceHoverColor
+    property color btnIconColor: Colors.iconAltColor
+    property string btnIconSource: ""
+    property int btnToolTipDelay: 1
+    property string btnToolTipName: ""
+    property int iconSize: 21
+    property bool isBtnChecked: false
+
     function defineColor(hovered, chose) {
         if (chose)
             return btnChoseBackgroundColor;
@@ -18,28 +28,19 @@ Button {
         return btnBackgroundColor;
     }
 
-    property bool isBtnChecked: false
-    property string btnIconSource: ""
-    property string btnToolTipName: ""
-    property int btnToolTipDelay: 1
-    property int iconSize: 21
-    property color btnIconColor: Colors.iconAltColor
-    property color btnBackgroundColor: "transparent"
-    property color btnChoseBackgroundColor: Colors.accentColor
-    property color btnHoverBackgroundColor: Colors.surfaceHoverColor
-
+    antialiasing: true
     flat: true
+    hoverEnabled: true
+    icon.color: btnIconColor
+    icon.height: iconSize
     icon.source: btnIconSource
     icon.width: iconSize
-    icon.height: iconSize
-    icon.color: btnIconColor
-    antialiasing: true
-    hoverEnabled: true
-
 
     Rectangle {
         anchors.fill: parent
-        color: { return defineColor(parent.hovered, parent.isBtnChecked)}
+        color: {
+            return defineColor(parent.hovered, parent.isBtnChecked);
+        }
         radius: 8
 
         Behavior on color {
@@ -53,26 +54,24 @@ Button {
 
     HoverHandler {
         id: hover
+
         cursorShape: Qt.PointingHandCursor
     }
-    ToolTip {
-        visible: {return hover.hovered && root.btnToolTipName !== ""}
-        delay: btnToolTipDelay
 
+    ToolTip {
+        delay: btnToolTipDelay
+        visible: {
+            return hover.hovered && root.btnToolTipName !== "";
+        }
         x: parent.width + 6
         y: (parent.height - height) / 2
 
-        contentItem: Text {
-            text: btnToolTipName
-            color: Colors.textPrimaryColor
-            font.pixelSize: 15
-        }
-
         background: Rectangle {
             id: rect
+
+            border.color: Colors.borderColor
             color: Colors.cardColor
             radius: 5
-            border.color: Colors.borderColor
 
             Behavior on color {
                 ColorAnimation {
@@ -80,6 +79,10 @@ Button {
                 }
             }
         }
+        contentItem: Text {
+            color: Colors.textPrimaryColor
+            font.pixelSize: 15
+            text: btnToolTipName
+        }
     }
-
 }

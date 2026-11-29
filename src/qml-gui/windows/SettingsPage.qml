@@ -48,6 +48,7 @@ Item {
 
                     onClicked: settingsPage.currentSection = 0
                 }
+
                 MenuButton {
                     isChecked: settingsPage.currentSection === 1
                     subtitle: "Светлая и тёмная тема"
@@ -55,6 +56,7 @@ Item {
 
                     onClicked: settingsPage.currentSection = 1
                 }
+
                 Item {
                     Layout.fillHeight: true
                 }
@@ -84,11 +86,13 @@ Item {
                     SectionTitle {
                         text: "Настройки приложения"
                     }
+
                     Label {
                         color: Colors.textMutedColor
                         font.pixelSize: 15
                         text: "Здесь пока нет настроек"
                     }
+
                     Item {
                         Layout.fillHeight: true
                     }
@@ -101,6 +105,7 @@ Item {
                     SectionTitle {
                         text: "Настройки цветовой темы"
                     }
+
                     SettingRow {
                         label: "Тема оформления"
 
@@ -128,14 +133,6 @@ Item {
                                 verticalAlignment: Text.AlignVCenter
                             }
 
-                            indicator: Text {
-                                x: themeSelector.width - width - 12
-                                y: (themeSelector.height - height) / 2
-                                text: "▼"
-                                color: Colors.textSecondaryColor
-                                font.pixelSize: 12
-                            }
-
                             // Элементы списка
                             delegate: ItemDelegate {
                                 height: 36
@@ -152,6 +149,13 @@ Item {
                                     text: modelData
                                     verticalAlignment: Text.AlignVCenter
                                 }
+                            }
+                            indicator: Text {
+                                color: Colors.textSecondaryColor
+                                font.pixelSize: 12
+                                text: "▼"
+                                x: themeSelector.width - width - 12
+                                y: (themeSelector.height - height) / 2
                             }
 
                             // Выпадающий список
@@ -177,10 +181,12 @@ Item {
                                 Colors.setCurrentTheme(index);
                             }
                         }
+
                         Item {
                             Layout.fillWidth: true
                         }
                     }
+
                     Item {
                         Layout.fillHeight: true
                     }
@@ -248,6 +254,7 @@ Item {
                     text: menuBtn.text
                     width: parent.width
                 }
+
                 Text {
                     color: menuBtn.isChecked ? Colors.textSecondaryColor : Colors.textMutedColor
                     elide: Text.ElideRight

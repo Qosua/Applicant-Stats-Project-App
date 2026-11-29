@@ -79,7 +79,7 @@ QDataStream& operator<<(QDataStream& out, const PriorityInfo& p) noexcept
 
 QDataStream& operator>>(QDataStream& in, PriorityInfo& p) noexcept
 {
-    qint32 studyForm, studyType;
+    uint32_t studyForm, studyType;
     in >> p.m_id;
     in >> p.m_egeScore;
     in >> p.m_egeAdditionalScore;
@@ -114,12 +114,12 @@ void PriorityInfo::addSubject(uint32_t score) noexcept
         qDebug() << "WARNING SUBJECTS COUNT MORE THAN 3" << __FILE__ << ":" << __LINE__;
 }
 
-QString PriorityInfo::id() const noexcept
+const QString& PriorityInfo::id() const noexcept
 {
     return m_id;
 }
 
-void PriorityInfo::setId(QString newId) noexcept
+void PriorityInfo::setId(const QString& newId) noexcept
 {
     m_id = newId;
 }
@@ -179,37 +179,52 @@ bool PriorityInfo::operator<(const PriorityInfo& copy) const noexcept
 
     if (m_egeScore < copy.m_egeScore)
         return true;
-    else if (m_egeScore == copy.m_egeScore) {
+    else if (m_egeScore == copy.m_egeScore)
+    {
         if (m_egeAdditionalScore > copy.m_egeAdditionalScore)
             return true;
-        else {
-            if (m_subjectScores.size() < 3 or copy.m_subjectScores.size() < 3) {
+        else
+        {
+            if (m_subjectScores.size() < 3 or copy.m_subjectScores.size() < 3)
+            {
                 qCritical() << "APPLICANTS DO NOT HAVE 3 SUBJECTS TO COMPARE";
                 return m_id > copy.m_id;
             }
 
-            if (m_egeAdditionalScore == copy.m_egeAdditionalScore) {
+            if (m_egeAdditionalScore == copy.m_egeAdditionalScore)
+            {
                 if (m_subjectScores[0] < copy.m_subjectScores[0])
+
+
                     return true;
-                else if (m_subjectScores[0] == copy.m_subjectScores[0]) {
+                else if (m_subjectScores[0] == copy.m_subjectScores[0])
+                {
                     if (m_subjectScores[1] < copy.m_subjectScores[1])
                         return true;
-                    else if (m_subjectScores[1] == copy.m_subjectScores[1]) {
-                        if (m_subjectScores[2] <= copy.m_subjectScores[2])
+                    else if (m_subjectScores[1] == copy.m_subjectScores[1])
+                    {
+                        if (m_subjectScores[2] < copy.m_subjectScores[2])
                             return true;
-                        else if (m_subjectScores[2] == copy.m_subjectScores[2]) {
+                        else if (m_subjectScores[2] == copy.m_subjectScores[2])
+                        {
                             qDebug() << "WHYYYYYYYYY ???????????";
+                            //TODO: Уведомить об этом событии пользователя
                             return m_id > copy.m_id;
-                        } else
+                        }
+                        else
                             return false;
-                    } else
+                    }
+                    else
                         return false;
-                } else
+                }
+                else
                     return false;
-            } else
+            }
+            else
                 return false;
         }
-    } else
+    }
+    else
         return false;
 }
 

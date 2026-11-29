@@ -13,13 +13,12 @@ Window {
     visible: true
 
     Component.onCompleted: {
-
         var scr = Qt.application.screens[0];
 
         console.log("Размер экрана:", scr.width, "x", scr.height);
         console.log("Доступная область:", scr.desktopAvailableWidth, "x", scr.desktopAvailableHeight);
 
-        window.width = scr.width * 0.9;
+        window.width = scr.width * 0.85;
         window.height = scr.height * 0.85;
         window.x = scr.virtualX + (scr.width - window.width) / 2;
         window.y = scr.virtualY + (scr.height - window.height) / 2;
@@ -28,10 +27,12 @@ Window {
     LeftTopGradient {
         anchors.fill: parent
     }
+
     PagesMenu {
         id: pagesMenu
 
     }
+
     StackLayout {
         id: pagesStack
 
@@ -48,18 +49,22 @@ Window {
             id: splitView
 
         }
+
         Rectangle {
             color: "#232b40" //заглушка пока без изменения
         }
+
         SettingsPage {
             id: settingsPage
 
         }
     }
+
     StatusBar {
         id: statusBar
 
     }
+
     Rectangle {
         id: dimOverlay
 

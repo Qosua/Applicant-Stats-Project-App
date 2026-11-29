@@ -9,7 +9,7 @@ Window {
 
     property int currentPageIndex: 0
 
-    width: Screen.desktopAvailableWidth * 0.85; minimumWidth: 720;
+    width: Screen.desktopAvailableWidth * 0.90; minimumWidth: 720;
     height: Screen.desktopAvailableHeight * 0.85; minimumHeight: 480;
 
     x: (Screen.desktopAvailableWidth - width) / 2

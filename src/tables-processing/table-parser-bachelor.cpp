@@ -106,26 +106,34 @@ void TableParserBachelor::parseTable()
             continue;
         }
 
+        bool isAllSubjectsAreCorrect = true;
+
         if (ParseResult res = getValueInTable(i, "Предмет 1"); res.has_value())
             info.addSubject(res.value().toInt());
         else {
             reportError(i, "Предмет 1", res.error());
-            info.addSubject(-1);
+            rowsSkipped += 1;
+            isAllSubjectsAreCorrect = false;
         }
 
         if (ParseResult res = getValueInTable(i, "Предмет 2"); res.has_value())
             info.addSubject(res.value().toInt());
         else {
             reportError(i, "Предмет 2", res.error());
-            info.addSubject(-1);
+            rowsSkipped += 1;
+            isAllSubjectsAreCorrect = false;
         }
 
         if (ParseResult res = getValueInTable(i, "Предмет 3"); res.has_value())
             info.addSubject(res.value().toInt());
         else {
             reportError(i, "Предмет 3", res.error());
-            info.addSubject(-1);
+            rowsSkipped += 1;
+            isAllSubjectsAreCorrect = false;
         }
+
+        if (!isAllSubjectsAreCorrect)
+            continue;
 
         QString priorityFullName;
         if (ParseResult res = getValueInTable(i, "Конкурсная группа"); res.has_value())
@@ -166,7 +174,6 @@ void TableParserBachelor::parseTable()
 
     *m_applicantsList = tempHash.values();
 
-    // ---- Summary ----
     qInfo() << "TableParser summary:" << m_tablePath << "| rows:" << rowsTotal
             << "| applicants:" << m_applicantsList->size() << "| priorities added:" << prioritiesAdded
             << "| not admitted:" << rowsNotAdmitted << "| skipped by errors:" << rowsSkipped;

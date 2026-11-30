@@ -24,16 +24,18 @@ Item {
 
         target: statsPageModel
     }
+
     ScrollView {
         id: scrollView
+
         anchors.fill: parent
         anchors.margins: 16
         clip: true
         contentWidth: availableWidth
 
         ColumnLayout {
-            width: page.width - 32
             spacing: 12
+            width: page.width - 32
 
             //page header
             Label {
@@ -42,6 +44,7 @@ Item {
                 font.weight: Font.Medium
                 text: stats ? stats.name : "STATS ARE NULL"
             }
+
             RowLayout {
                 spacing: 4
 
@@ -51,6 +54,7 @@ Item {
                     font.weight: Font.Medium
                     text: "Факультет:"
                 }
+
                 Label {
                     Layout.fillWidth: true
                     color: Colors.textPrimaryColor
@@ -71,34 +75,41 @@ Item {
                     font.weight: Font.Medium
                     text: "Вид обучения:"
                 }
+
                 Label {
                     color: Colors.textSuccessMutedColor
                     font.pixelSize: 15
                     font.weight: Font.Medium
                     text: (stats ? stats.studyType : "ОШИБКА ВИДА ОБУЧЕНИЯ (QML)")
                 }
+
                 Item {
                 }
+
                 Label {
                     color: Colors.textSecondaryColor
                     font.pixelSize: 15
                     font.weight: Font.Medium
                     text: "Форма обучения:"
                 }
+
                 Label {
                     color: Colors.textInfoMutedColor
                     font.pixelSize: 15
                     font.weight: Font.Medium
                     text: (stats ? stats.studyForm : "ОШИБКА ФОРМЫ ОБУЧЕНИЯ (QML)")
                 }
+
                 Item {
                 }
+
                 Label {
                     color: Colors.textSecondaryColor
                     font.pixelSize: 15
                     font.weight: Font.Medium
                     text: "Код направления:"
                 }
+
                 Label {
                     color: Colors.textPurpleColor
                     font.pixelSize: 15
@@ -171,6 +182,7 @@ Item {
                             text: "#"
                             width: 25
                         }
+
                         ColumnLayout {
                             spacing: 2
                             width: 77
@@ -181,12 +193,14 @@ Item {
                                 font.pixelSize: 15
                                 text: "ID"
                             }
+
                             CustomCheckBox {
                                 onIsToggledChanged: {
                                     applicantsList.isIDHidden = !applicantsList.isIDHidden;
                                 }
                             }
                         }
+
                         ColumnLayout {
                             spacing: 2
                             width: 77
@@ -197,12 +211,14 @@ Item {
                                 font.pixelSize: 15
                                 text: "Баллы"
                             }
+
                             CustomCheckBox {
                                 onIsToggledChanged: {
                                     applicantsList.isScoreHidden = !applicantsList.isScoreHidden;
                                 }
                             }
                         }
+
                         ColumnLayout {
                             spacing: 2
                             width: 140
@@ -213,12 +229,14 @@ Item {
                                 font.pixelSize: 15
                                 text: "Телефон"
                             }
+
                             CustomCheckBox {
                                 onIsToggledChanged: {
                                     applicantsList.isPhoneHidden = !applicantsList.isPhoneHidden;
                                 }
                             }
                         }
+
                         ColumnLayout {
                             spacing: 2
 
@@ -228,6 +246,7 @@ Item {
                                 font.pixelSize: 15
                                 text: "ФИО"
                             }
+
                             CustomCheckBox {
                                 onIsToggledChanged: {
                                     applicantsList.isFIOHidden = !applicantsList.isFIOHidden;
@@ -284,6 +303,7 @@ Item {
                                 id: hoverHandler
 
                             }
+
                             RowLayout {
                                 anchors.fill: parent
                                 anchors.leftMargin: 20
@@ -298,6 +318,7 @@ Item {
                                     horizontalAlignment: Text.AlignLeft
                                     text: applicantDelegate.index + 1
                                 }
+
                                 Label {
                                     Layout.preferredWidth: 77
                                     color: Colors.textInfoColor
@@ -305,6 +326,7 @@ Item {
                                     font.pixelSize: 12
                                     text: (applicantsList.isIDHidden ? "..." : applicantDelegate.applicantId)
                                 }
+
                                 Label {
                                     Layout.preferredWidth: 77
                                     color: Colors.textSuccessColor
@@ -313,6 +335,7 @@ Item {
                                     font.pixelSize: 12
                                     text: (applicantsList.isScoreHidden ? "..." : applicantDelegate.applicantScore)
                                 }
+
                                 Label {
                                     Layout.preferredWidth: 140
                                     color: Colors.textMutedColor
@@ -320,6 +343,7 @@ Item {
                                     font.pixelSize: 12
                                     text: (applicantsList.isPhoneHidden ? "..." : applicantDelegate.applicantPhone)
                                 }
+
                                 Label {
                                     Layout.fillWidth: true
                                     Layout.preferredWidth: 1
@@ -340,6 +364,7 @@ Item {
                             property: "contentY"
                             target: applicantListView
                         }
+
                         WheelHandler {
                             onWheel: event => {
                                 const delta = event.angleDelta.y * 0.54;
@@ -391,12 +416,14 @@ Item {
                                 font.weight: Font.DemiBold
                                 text: "ЗАЧИСЛЕНО"
                             }
+
                             Label {
                                 color: Colors.textPrimaryColor
                                 font.pixelSize: 18
                                 font.weight: Font.DemiBold
                                 text: (stats ? stats.size : 0) + " / " + (stats ? stats.capacity : 0)
                             }
+
                             Label {
                                 color: Colors.successColor
                                 font.pixelSize: 18
@@ -404,6 +431,7 @@ Item {
                                 text: stats && stats.capacity > 0 ? Math.round((stats.size / stats.capacity) * 100) + "%" : "0%"
                             }
                         }
+
                         Rectangle {
                             Layout.fillWidth: true
                             Layout.preferredHeight: 6
@@ -422,6 +450,7 @@ Item {
                                         color: Colors.progressGradientStart
                                         position: 0.0
                                     }
+
                                     GradientStop {
                                         color: Colors.progressGradientEnd
                                         position: 1.0
@@ -448,21 +477,25 @@ Item {
                         label: "ПРОХОДНОЙ"
                         value: stats && stats.size === stats.capacity ? stats.minScore : "-"
                     }
+
                     StatCard {
                         accentColor: Colors.statisticsMaximumColor
                         label: "МАКСИМУМ"
                         value: stats && stats.maxScore !== undefined ? stats.maxScore : "-"
                     }
+
                     StatCard {
                         accentColor: Colors.statisticsMinimumColor
                         label: "МИНИМУМ"
                         value: stats && stats.minScore !== undefined ? stats.minScore : "-"
                     }
+
                     StatCard {
                         accentColor: Colors.statisticsAverageColor
                         label: "СРЕДНИЙ"
                         value: stats && stats.meanScore !== undefined ? stats.meanScore.toFixed(1) : "-"
                     }
+
                     StatCard {
                         accentColor: Colors.statisticsMedianColor
                         label: "МЕДИАНА"
@@ -470,7 +503,6 @@ Item {
                     }
                 }
             }
-
         }
     }
 
@@ -496,6 +528,7 @@ Item {
                 text: checkBox.isToggled ? "\uf046" : "\uf096"
                 width: 16
             }
+
             // Checkbox text
             Text {
                 anchors.verticalCenter: innerText.verticalCenter
@@ -505,6 +538,7 @@ Item {
                 text: isToggled ? "Скрыто" : "Скрыть"
             }
         }
+
         MouseArea {
             anchors.fill: parent
 
@@ -538,6 +572,7 @@ Item {
             radius: 2
             width: 3
         }
+
         ColumnLayout {
             anchors.fill: parent
             anchors.leftMargin: 18
@@ -550,9 +585,11 @@ Item {
                 font.weight: Font.DemiBold
                 text: label
             }
+
             Item {
                 Layout.fillHeight: true
             }
+
             Label {
                 color: accentColor
                 font.pixelSize: 26

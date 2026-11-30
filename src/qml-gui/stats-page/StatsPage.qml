@@ -81,6 +81,7 @@ SplitView {
                     }
                 }
             }
+
             TablesList {
                 id: tablesList
 
@@ -94,6 +95,7 @@ SplitView {
             }
         }
     }
+
     Rectangle {
         SplitView.minimumWidth: parent.width / 10
         SplitView.preferredWidth: parent.width / (3 / 4)
@@ -114,6 +116,7 @@ SplitView {
             height: visible ? 40 : 0
             visible: false
         }
+
         Loader {
             id: detailLoader
 
@@ -139,12 +142,14 @@ SplitView {
                         sourceIndex: index
                     };
                 }
+
                 function onLoadFacultyPage(name) {
                     detailLoader.mode = "faculty";
                     detailLoader.payload = {
                         facultyName: name
                     };
                 }
+
                 function onNothingToLoad() {
                     detailLoader.mode = "none";
                     detailLoader.payload = null;

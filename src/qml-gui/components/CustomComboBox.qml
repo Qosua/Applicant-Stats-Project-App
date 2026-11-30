@@ -8,92 +8,81 @@ ComboBox {
     property var comboBoxModel: []
     property var entryCommisionInfoToSend: []
 
+    currentIndex: 0
     model: comboBoxModel
     valueRole: "entryCommisionNameYearIsBachelor"
-    currentIndex: 0
-
-    contentItem: Text {
-        text: comboBox.currentValue ?
-            comboBox.currentValue[0] + "-"
-            + (comboBox.currentValue[1] ? "Бакалавры" : "Магистры") + "-"
-            + comboBox.currentValue[2]
-            : ""
-
-        leftPadding: 8
-        color: Colors.textSecondaryColor
-        font.pixelSize: 14
-        verticalAlignment: Text.AlignVCenter
-        elide: Text.ElideRight
-    }
 
     background: Rectangle {
-        radius: 8
-        color: comboBox.hovered ? Colors.surfaceHoverColor : Colors.surfaceColor
         border.color: (comboBox.popup.visible || comboBox.hovered) ? Colors.accentColor : Colors.borderColor
         border.width: 1
+        color: comboBox.hovered ? Colors.surfaceHoverColor : Colors.surfaceColor
+        radius: 8
 
         Behavior on color {
-            ColorAnimation { duration: 100 }
-        }
-    }
-
-    indicator: Text {
-        x: comboBox.width - width - 10
-        y: comboBox.topPadding + (comboBox.availableHeight - height) / 2
-        text: comboBox.popup.visible ? "⯅" : "⯆"
-        color: Colors.accentMutedColor
-        font.pixelSize: 12
-    }
-
-    delegate: ItemDelegate {
-        width: comboBox.width
-        height: 30
-
-        contentItem: Text {
-            text: (model.entryCommisionName
-                + "-"
-                + (model.entryCommisionIsBachelor ? "Бакалавры" : "Магистры")
-                + "-"
-                + model.entryCommisionYear)
-            color: Colors.textSecondaryColor
-            font.pixelSize: 14
-            verticalAlignment: Text.AlignVCenter
-            leftPadding: 12
-            elide: Text.ElideRight
-        }
-
-        background: Rectangle {
-            color: highlighted ?Colors.surfaceSelectedColor : hovered ? Colors.surfaceHoverColor : Colors.panelColor
-            Behavior on color {
-                ColorAnimation { duration: 100 }
+            ColorAnimation {
+                duration: 100
             }
         }
-
+    }
+    contentItem: Text {
+        color: Colors.textSecondaryColor
+        elide: Text.ElideRight
+        font.pixelSize: 14
+        leftPadding: 8
+        text: comboBox.currentValue ? comboBox.currentValue[0] + "-" + (comboBox.currentValue[1] ? "Бакалавры" : "Магистры") + "-" + comboBox.currentValue[2] : ""
+        verticalAlignment: Text.AlignVCenter
+    }
+    delegate: ItemDelegate {
+        height: 30
         highlighted: comboBox.highlightedIndex === index
+        width: comboBox.width
+
+        background: Rectangle {
+            color: highlighted ? Colors.surfaceSelectedColor : hovered ? Colors.surfaceHoverColor : Colors.panelColor
+
+            Behavior on color {
+                ColorAnimation {
+                    duration: 100
+                }
+            }
+        }
+        contentItem: Text {
+            color: Colors.textSecondaryColor
+            elide: Text.ElideRight
+            font.pixelSize: 14
+            leftPadding: 12
+            text: (model.entryCommisionName + "-" + (model.entryCommisionIsBachelor ? "Бакалавры" : "Магистры") + "-" + model.entryCommisionYear)
+            verticalAlignment: Text.AlignVCenter
+        }
 
         HoverHandler {
             cursorShape: Qt.PointingHandCursor
         }
     }
-
+    indicator: Text {
+        color: Colors.accentMutedColor
+        font.pixelSize: 12
+        text: comboBox.popup.visible ? "⯅" : "⯆"
+        x: comboBox.width - width - 10
+        y: comboBox.topPadding + (comboBox.availableHeight - height) / 2
+    }
     popup: Popup {
-        y: comboBox.height + 4
-        width: comboBox.width
         implicitHeight: contentItem.implicitHeight + 8
         padding: 4
-
-        contentItem: ListView {
-            clip: true
-            implicitHeight: contentHeight
-            model: comboBox.popup.visible ? comboBox.delegateModel : null
-            currentIndex: comboBox.highlightedIndex
-        }
+        width: comboBox.width
+        y: comboBox.height + 4
 
         background: Rectangle {
-            color: Colors.panelColor
             border.color: Colors.borderColor
             border.width: 1
+            color: Colors.panelColor
             radius: 8
+        }
+        contentItem: ListView {
+            clip: true
+            currentIndex: comboBox.highlightedIndex
+            implicitHeight: contentHeight
+            model: comboBox.popup.visible ? comboBox.delegateModel : null
         }
     }
 }

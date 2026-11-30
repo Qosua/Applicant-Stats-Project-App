@@ -15,9 +15,9 @@ const QString& FacultyDirection::division() const noexcept
     return m_division;
 }
 
-void FacultyDirection::setDivision(const QString& newName) noexcept
+void FacultyDirection::setDivision(const QString& newDivision) noexcept
 {
-    m_division = newName;
+    m_division = newDivision;
 }
 
 uint32_t FacultyDirection::capacity() const noexcept
@@ -77,36 +77,31 @@ void FacultyDirection::addToPool(const PriorityInfo& priority, const Applicant& 
     std::sort(
         m_pool.begin(),
         m_pool.end(),
-        [](const QPair<PriorityInfo, Applicant>& priority1, const QPair<PriorityInfo, Applicant>& priority2) {
-            return (priority1.first <= priority2.first);
+        [](const QPair<PriorityInfo, Applicant>& priority1, const QPair<PriorityInfo, Applicant>& priority2)
+        {
+            return (priority1.first < priority2.first);
         });
 }
 
 bool FacultyDirection::isAbleToAdd(const PriorityInfo& priority) const noexcept
 {
-    if (m_capacity <= 0)
+    if (m_capacity == 0)
         return false;
 
     if (m_name != priority.name() or m_code != priority.code() or m_studyForm != priority.studyForm()
-        or m_studyType != priority.studyType()) {
+        or m_studyType != priority.studyType())
         return false;
-    }
 
-    if (m_capacity - m_pool.size() > 0)
+    if (m_capacity > m_pool.size())
         return true;
 
-    // if(m_pool.first().first == priority)
-    //     return false;
-
-    if (m_pool.size() >= m_capacity and m_pool.first().first > priority)
-        return false;
-    else
-        return true;
+    return priority >= m_pool.first().first;
 }
 
 QPair<PriorityInfo, Applicant*> FacultyDirection::getUnsuitableApplicant() noexcept
 {
-    if (m_pool.size() > m_capacity) {
+    if (m_pool.size() > m_capacity)
+    {
         Applicant* applicant = new Applicant;
         *applicant = m_pool.first().second;
 
@@ -135,6 +130,7 @@ QDataStream& operator<<(QDataStream& out, const FacultyDirection& p) noexcept
     out << p.m_division;
     return out;
 }
+
 QDataStream& operator>>(QDataStream& in, FacultyDirection& p) noexcept
 {
     in >> p.m_capacity;

@@ -35,8 +35,8 @@ public:
     void setSubjectScores(const QList<uint32_t>& newSubjectScores) noexcept;
     void addSubject(uint32_t score) noexcept;
 
-    [[nodiscard]] QString id() const noexcept;
-    void setId(QString newId) noexcept;
+    [[nodiscard]] const QString& id() const noexcept;
+    void setId(const QString& newId) noexcept;
 
     [[nodiscard]] bool admissionFlag() const noexcept;
     void setAdmissionFlag(bool newAdmissionsFlag) noexcept;
@@ -58,15 +58,15 @@ public:
 
 private:
     QString m_id;
-    uint32_t m_egeScore;
-    uint32_t m_egeAdditionalScore;
-    uint32_t m_priorityNumber;
+    uint32_t m_egeScore = 0;
+    uint32_t m_egeAdditionalScore = 0;
+    uint32_t m_priorityNumber = 0;
     QString m_code;
     QString m_name;
     QString m_division;
     QList<uint32_t> m_subjectScores;
-    bool m_admissionFlag;
-    bool m_isBVI;
+    bool m_admissionFlag = false;
+    bool m_isBVI = false;
     StudyForm m_studyForm = StudyForm::Uninitialized; // Personal, Personal-NotPersonal,...
     StudyType m_studyType = StudyType::Uninitialized; // Budget, NonBudget,...
 };

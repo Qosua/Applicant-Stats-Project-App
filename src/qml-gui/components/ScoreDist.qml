@@ -6,90 +6,84 @@ import QtGraphs
 Rectangle {
     id: root
 
+    property int bucketStep: 10
     property var distribution: []
     property int firstBucketScore: 100
-    property int bucketStep: 10
-
     readonly property int maxValue: {
-        let m = 0
+        let m = 0;
         for (let i = 0; i < distribution.length; ++i)
-            if (distribution[i] > m) m = distribution[i]
-        return Math.max(m, 1)
+            if (distribution[i] > m)
+                m = distribution[i];
+        return Math.max(m, 1);
     }
 
-    color: Colors.cardColor
-    border.width: 1
     border.color: Colors.borderColor
+    border.width: 1
+    color: Colors.cardColor
     radius: 12
 
     ColumnLayout {
         anchors.fill: parent
-        anchors.margins: 6
         anchors.leftMargin: 0
+        anchors.margins: 6
         spacing: 2
 
         Label {
             Layout.fillWidth: true
+            color: Colors.textPrimaryColor
+            elide: Text.ElideRight
+            font.pixelSize: 16
             horizontalAlignment: Qt.AlignHCenter
             text: "Распределение баллов поступающих"
-            color: Colors.textPrimaryColor
-            font.pixelSize: 16
-            elide: Text.ElideRight
         }
+
         GraphsView {
             id: graph
+
             Layout.fillHeight: true
             Layout.fillWidth: true
-            theme: GraphsTheme {
-                colorScheme: GraphsTheme.ColorScheme.Dark
-
-                backgroundColor: "transparent"
-                plotAreaBackgroundColor: Colors.chartPlotColor
-
-                seriesColors: [Colors.successColor]
-                borderColors: [Colors.successColor]
-
-                grid.mainColor: Colors.chartGridMainColor
-                grid.subColor: Colors.chartGridSubColor
-                grid.mainWidth: 1
-                grid.subWidth: 1
-
-                axisX.mainColor: "transparent"
-                axisY.mainColor: "transparent"
-                axisX.subColor: "transparent"
-                axisY.subColor: "transparent"
-
-                labelTextColor: Colors.textSecondaryColor
-                labelFont.pixelSize: 13
-            }
 
             axisX: BarCategoryAxis {
                 categories: {
-                    let cats = []
+                    let cats = [];
                     for (let i = 0; i < root.distribution.length; ++i)
-                        if(i % 2 === 0)
-                            cats.push(String(root.firstBucketScore + i * root.bucketStep))
+                        if (i % 2 === 0)
+                            cats.push(String(root.firstBucketScore + i * root.bucketStep));
 
-                    return cats
+                    return cats;
                 }
-
-
-                titleText:    "Диапозоны баллов"
-                titleVisible: true
-                titleColor:   Colors.textSecondaryColor
+                titleColor: Colors.textSecondaryColor
                 titleFont.pixelSize: 14
+                titleText: "Диапозоны баллов"
+                titleVisible: true
             }
             axisY: ValueAxis {
-                min: 0
-                max: Math.ceil(root.maxValue * 1.1 / 2) * 2
-                tickInterval: 1
-                subTickCount: 1
-
                 labelFormat: "%.0f"
-                titleText:    "Количество абитуриентов"
-                titleVisible: true
-                titleColor:   Colors.textSecondaryColor
+                max: Math.ceil(root.maxValue * 1.1 / 2) * 2
+                min: 0
+                subTickCount: 1
+                tickInterval: 1
+                titleColor: Colors.textSecondaryColor
                 titleFont.pixelSize: 14
+                titleText: "Количество абитуриентов"
+                titleVisible: true
+            }
+            theme: GraphsTheme {
+                axisX.mainColor: "transparent"
+                axisX.subColor: "transparent"
+                axisY.mainColor: "transparent"
+                axisY.subColor: "transparent"
+                backgroundColor: "transparent"
+                borderColors: [Colors.successColor]
+                colorScheme: GraphsTheme.ColorScheme.Dark
+                grid.mainColor: Colors.chartGridMainColor
+                grid.mainWidth: 1
+                grid.subColor: Colors.chartGridSubColor
+                grid.subWidth: 1
+                labelFont.pixelSize: 13
+                labelTextColor: Colors.textSecondaryColor
+                plotAreaBackgroundColor: Colors.chartPlotColor
+                seriesColors: [Colors.successColor]
             }
 
             BarSeries {

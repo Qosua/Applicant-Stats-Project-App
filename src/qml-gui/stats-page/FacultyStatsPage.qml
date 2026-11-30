@@ -5,12 +5,9 @@ import QtQuick.Controls
 Item {
     id: page
 
-    property var payload: null
     readonly property string facultyName: payload ? (payload.facultyName ?? "") : ""
-
-    readonly property var stats: facultyName !== ""
-        ? statsPageModel.facultyStats(facultyName)
-        : null
+    property var payload: null
+    readonly property var stats: facultyName !== "" ? statsPageModel.facultyStats(facultyName) : null
 
     ColumnLayout {
         anchors.fill: parent
@@ -18,10 +15,15 @@ Item {
         spacing: 12
         visible: stats !== null
 
-        Label { text: facultyName; color: Colors.textPrimaryColor; font.pixelSize: 24 }
+        Label {
+            color: Colors.textPrimaryColor
+            font.pixelSize: 24
+            text: facultyName
+        }
 
-
-
-        Item { Layout.fillWidth: true; Layout.fillHeight: true }
+        Item {
+            Layout.fillHeight: true
+            Layout.fillWidth: true
+        }
     }
 }

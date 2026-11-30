@@ -5,287 +5,283 @@ import QtQuick.Controls
 import ApplicantStatsProjectModule
 
 Rectangle {
-
     id: tablesList
+
     property bool collapsed: false
-    property bool dropped: dropArea.containsDrag
     readonly property int collapsedHeight: buttonsBar.height + 1
+    property bool dropped: dropArea.containsDrag
 
     DropArea {
         id: dropArea
-        anchors.fill: parent
 
+        anchors.fill: parent
         keys: ["text/uri-list"]
 
-        onEntered: (drag) => {
-            drag.accept(Qt.CopyAction)
-        }
-
-        onDropped: (drop) => {
+        onDropped: drop => {
             if (drop.hasUrls) {
                 for (let i = 0; i < drop.urls.length; i++) {
-                    let path = drop.urls[i].toString()
-                    path = path.replace(/^file:\/\/\//, "")
+                    let path = drop.urls[i].toString();
+                    path = path.replace(/^file:\/\/\//, "");
 
-                    qmlHelper.addNewTable(path)
+                    qmlHelper.addNewTable(path);
                 }
             }
+        }
+        onEntered: drag => {
+            drag.accept(Qt.CopyAction);
         }
     }
 
     Rectangle {
         id: buttonsBar
-        anchors.top: parent.top
-        anchors.right: parent.right
-        anchors.left: parent.left
-
-        height: 38
-        color: "transparent"
 
         property bool sortFlag: false
 
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.top: parent.top
+        color: "transparent"
+        height: 38
+
         RowLayout {
             anchors.fill: parent
-            anchors.margins: 3
             anchors.leftMargin: 10
+            anchors.margins: 3
             anchors.rightMargin: 10
             spacing: 7
 
             PageButton {
                 Layout.preferredHeight: parent.height
                 Layout.preferredWidth: parent.height + 7
-
-                btnIconSource: !tablesList.collapsed ? "qrc:/resources/icons/angle-down.png" : "qrc:/resources/icons/angle-up.png"
                 btnIconColor: Colors.iconColor
-                btnToolTipName: tablesList.collapsed ? " Развернуть " : " Свернуть "
+                btnIconSource: !tablesList.collapsed ? "qrc:/resources/icons/angle-down.png" : "qrc:/resources/icons/angle-up.png"
                 btnToolTipDelay: 700
+                btnToolTipName: tablesList.collapsed ? " Развернуть " : " Свернуть "
                 iconSize: 20
 
                 onClicked: {
-                    tablesList.collapsed = !tablesList.collapsed
+                    tablesList.collapsed = !tablesList.collapsed;
                 }
-
             }
+
             Item {
-                Layout.fillWidth: true
                 Layout.fillHeight: true
+                Layout.fillWidth: true
 
                 MouseArea {
                     anchors.fill: parent
+
                     onDoubleClicked: {
-                        tablesList.collapsed = !tablesList.collapsed
+                        tablesList.collapsed = !tablesList.collapsed;
                     }
                 }
             }
+
             PageButton {
                 Layout.preferredHeight: parent.height
                 Layout.preferredWidth: parent.height + 7
-
-                btnIconSource: "qrc:/resources/icons/plus.png"
                 btnIconColor: Colors.iconColor
-                btnToolTipName: " Добавить таблицу "
+                btnIconSource: "qrc:/resources/icons/plus.png"
                 btnToolTipDelay: 700
+                btnToolTipName: " Добавить таблицу "
                 iconSize: 20
 
                 onClicked: {
                     qmlHelper.addNewTableFromExploler();
                 }
-
             }
+
             PageButton {
                 Layout.preferredHeight: parent.height
                 Layout.preferredWidth: parent.height + 7
-
-                btnIconSource: "qrc:/resources/icons/folder.png"
                 btnIconColor: Colors.iconColor
-                btnToolTipName: " Открыть папку хранения таблиц "
+                btnIconSource: "qrc:/resources/icons/folder.png"
                 btnToolTipDelay: 700
+                btnToolTipName: " Открыть папку хранения таблиц "
                 iconSize: 20
 
                 onClicked: {
                     qmlHelper.openAppCacheFolder();
                     console.log("asdasdasd");
                 }
-
             }
-            PageButton {
 
+            PageButton {
                 property bool sortFlag: true
 
                 Layout.preferredHeight: parent.height
                 Layout.preferredWidth: parent.height + 7
-
-                btnIconSource: "qrc:/resources/icons/sort-alpha-down.png"
                 btnIconColor: Colors.iconColor
-                btnToolTipName: " Сортировать по имени "
+                btnIconSource: "qrc:/resources/icons/sort-alpha-down.png"
                 btnToolTipDelay: 700
+                btnToolTipName: " Сортировать по имени "
                 iconSize: 20
 
                 onClicked: {
                     if (sortFlag) {
-                        sortFilterProxyModel.sort(0, Qt.DescendingOrder)
-                        sortFlag = false
+                        sortFilterProxyModel.sort(0, Qt.DescendingOrder);
+                        sortFlag = false;
                     } else {
-                        sortFilterProxyModel.sort(0, Qt.AscendingOrder)
-                        sortFlag = true
+                        sortFilterProxyModel.sort(0, Qt.AscendingOrder);
+                        sortFlag = true;
                     }
                 }
-
             }
-
         }
     }
 
     Rectangle {
         id: someKindOfBorder
-        visible: !tablesList.collapsed
-        anchors.top: buttonsBar.bottom
-        anchors.right: parent.right
+
         anchors.left: parent.left
         anchors.leftMargin: 1
+        anchors.right: parent.right
         anchors.rightMargin: 1
+        anchors.top: buttonsBar.bottom
         color: Colors.borderColor
         height: 1
+        visible: !tablesList.collapsed
     }
 
     Rectangle {
-
         id: viewRect
-        visible: !tablesList.collapsed
-        anchors.top: someKindOfBorder.bottom
+
         anchors.bottom: parent.bottom
-        anchors.right: parent.right
         anchors.left: parent.left
         anchors.margins: 10
+        anchors.right: parent.right
+        anchors.top: someKindOfBorder.bottom
         color: "transparent"
+        visible: !tablesList.collapsed
 
         ListView {
-
             id: listView
-            model: sortFilterProxyModel
-            spacing: 5
-            clip: true
-            boundsBehavior: Flickable.StopAtBounds
 
             anchors.fill: parent
             anchors.margins: 4
+            boundsBehavior: Flickable.StopAtBounds
+            clip: true
+            model: sortFilterProxyModel
+            spacing: 5
 
             delegate: Rectangle {
-
                 id: delegat
 
                 readonly property bool selected: qmlHelper.currentTablePath === tableFullPath
 
-                implicitWidth: viewRect.width - 10
-                implicitHeight: 60
-                radius: 10
-
                 color: {
                     if (selected)
-                        return Colors.surfaceSelectedColor
+                        return Colors.surfaceSelectedColor;
                     if (delegatHover.hovered)
-                        return Colors.surfaceHoverColor
-                    return Colors.surfaceLightColor
+                        return Colors.surfaceHoverColor;
+                    return Colors.surfaceLightColor;
                 }
+                implicitHeight: 60
+                implicitWidth: viewRect.width - 10
+                radius: 10
+
                 Behavior on color {
                     ColorAnimation {
                         duration: 100
                     }
                 }
+
                 MouseArea {
                     anchors.fill: parent
+
                     onClicked: {
-                        qmlHelper.currentTablePath = tableFullPath
-                        qmlHelper.sendSignalToProceedTable(tableName, customComboBox.currentValue)
+                        qmlHelper.currentTablePath = tableFullPath;
+                        qmlHelper.sendSignalToProceedTable(tableName, customComboBox.currentValue);
                     }
+
                     HoverHandler {
                         id: delegatHover
+
                         cursorShape: Qt.PointingHandCursor
                     }
                 }
 
                 Image {
                     id: icon
-                    source: model.tableIconPath
-                    height: 20
-                    width: 20
-                    anchors.top: parent.top
+
                     anchors.left: parent.left
-                    anchors.margins: 5
                     anchors.leftMargin: 8
+                    anchors.margins: 5
+                    anchors.top: parent.top
+                    height: 20
+                    source: model.tableIconPath
+                    width: 20
                 }
+
                 Text {
                     id: tableLastChangeDateText
-                    text: "(" + model.tableLastChangeDate + ")"
-                    elide: Text.ElideRight
-                    font.pointSize: 11
-                    color: Colors.textMutedColor
-                    anchors.top: parent.top
+
                     anchors.left: icon.right
                     anchors.margins: 5
-                }
-                Text {
-                    id: tableNameText
-                    text: model.tableName
+                    anchors.top: parent.top
+                    color: Colors.textMutedColor
                     elide: Text.ElideRight
                     font.pointSize: 11
-                    color: Colors.textPrimaryColor
-                    anchors.top: parent.top
-                    anchors.left: tableLastChangeDateText.right
-                    anchors.right: updateButton.left
-                    anchors.margins: 5
+                    text: "(" + model.tableLastChangeDate + ")"
                 }
-                CustomComboBox {
 
+                Text {
+                    id: tableNameText
+
+                    anchors.left: tableLastChangeDateText.right
+                    anchors.margins: 5
+                    anchors.right: updateButton.left
+                    anchors.top: parent.top
+                    color: Colors.textPrimaryColor
+                    elide: Text.ElideRight
+                    font.pointSize: 11
+                    text: model.tableName
+                }
+
+                CustomComboBox {
                     id: customComboBox
 
-                    implicitHeight: 27
-                    comboBoxModel: entryCommisionsListModel
-
-                    Component.onCompleted: {
-                        currentIndex = (entryCommisionId ? (entryCommisionId != -1 ? entryCommisionId : 0) : 0)
-                    }
-
-                    onCurrentIndexChanged: {
-                        tablesListModel.setNewCurrentIndex(indexInArray, currentIndex)
-                    }
-
                     anchors.left: parent.left
+                    anchors.margins: 5
                     anchors.right: updateButton.left
                     anchors.top: icon.bottom
-                    anchors.margins: 5
-                }
-                PageButton {
+                    comboBoxModel: entryCommisionsListModel
+                    implicitHeight: 27
 
+                    Component.onCompleted: {
+                        currentIndex = (entryCommisionId ? (entryCommisionId != -1 ? entryCommisionId : 0) : 0);
+                    }
+                    onCurrentIndexChanged: {
+                        tablesListModel.setNewCurrentIndex(indexInArray, currentIndex);
+                    }
+                }
+
+                PageButton {
                     id: updateButton
 
-                    anchors.top: parent.top
                     anchors.bottom: parent.bottom
-                    anchors.right: parent.right
                     anchors.margins: 10
-
+                    anchors.right: parent.right
+                    anchors.top: parent.top
+                    btnIconColor: Colors.iconColor
+                    btnIconSource: "qrc:/resources/icons/update-60.png"
+                    btnToolTipDelay: 700
+                    btnToolTipName: "обновить"
+                    iconSize: 24
                     implicitWidth: parent.height - 20
 
-                    btnIconSource: "qrc:/resources/icons/update-60.png"
-                    btnIconColor: Colors.iconColor
-                    btnToolTipName: "обновить"
-                    btnToolTipDelay: 700
-                    iconSize: 24
-
                     onClicked: {
-                        qmlHelper.currentTablePath = tableFullPath
-                        qmlHelper.sendSignalToProceedTable(tableName, customComboBox.currentValue)
+                        qmlHelper.currentTablePath = tableFullPath;
+                        qmlHelper.sendSignalToProceedTable(tableName, customComboBox.currentValue);
                     }
-
                 }
-
-
             }
         }
     }
 
     Item {
         id: emptyPlaceholder
+
         anchors.fill: parent
         visible: listView.count === 0
 
@@ -295,18 +291,14 @@ Rectangle {
 
             PageButton {
                 id: placeHolderBtn
+
                 Layout.alignment: Qt.AlignHCenter
                 Layout.preferredHeight: 38
                 Layout.preferredWidth: 38
-
-                btnIconSource: "qrc:/resources/icons/plus.png"
                 btnIconColor: Colors.iconColor
+                btnIconSource: "qrc:/resources/icons/plus.png"
                 btnToolTipDelay: 700
                 iconSize: 38
-
-                onClicked: {
-                    qmlHelper.addNewTableFromExploler();
-                }
                 opacity: tablesList.dropped ? 1.0 : 0.6
 
                 Behavior on opacity {
@@ -314,19 +306,20 @@ Rectangle {
                         duration: 120
                     }
                 }
+
+                onClicked: {
+                    qmlHelper.addNewTableFromExploler();
+                }
             }
 
             Text {
                 Layout.alignment: Qt.AlignHCenter
-                horizontalAlignment: Text.AlignHCenter
-                text: tablesList.dropped
-                    ? "Отпустите, чтобы добавить"
-                    : "Перетащите таблицу сюда\nили нажмите +"
                 color: tablesList.dropped ? Colors.iconColor : Colors.textFaintColor
                 font.pointSize: 14
+                horizontalAlignment: Text.AlignHCenter
                 lineHeight: 1.2
+                text: tablesList.dropped ? "Отпустите, чтобы добавить" : "Перетащите таблицу сюда\nили нажмите +"
             }
         }
     }
-
 }

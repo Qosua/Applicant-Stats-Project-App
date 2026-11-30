@@ -4,10 +4,9 @@ import QtQuick.Controls
 import ApplicantStatsProjectModule
 
 Item {
-
     property var payload: null
 
-    Rectangle{
+    Rectangle {
         anchors.fill: parent
     }
 }

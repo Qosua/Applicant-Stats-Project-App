@@ -18,7 +18,7 @@ Window {
         console.log("Размер экрана:", scr.width, "x", scr.height);
         console.log("Доступная область:", scr.desktopAvailableWidth, "x", scr.desktopAvailableHeight);
 
-        window.width = scr.width * 0.85;
+        window.width = scr.width * 0.9;
         window.height = scr.height * 0.85;
         window.x = scr.virtualX + (scr.width - window.width) / 2;
         window.y = scr.virtualY + (scr.height - window.height) / 2;

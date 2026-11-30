@@ -69,8 +69,6 @@ QString QmlHelper::currentTablePath() const { return m_currentTablePath; }
 
 QString QmlHelper::appVersion() const { return m_version; }
 
-double QmlHelper::currentLoadBarPart() const { return m_currentLoadBarPart; }
-
 QString QmlHelper::droppedTablePath() const {
     return m_droppedTablePath;
 }
@@ -87,13 +85,6 @@ void QmlHelper::setCurrentTablePath(const QString &path) {
 }
 
 void QmlHelper::setAppVersion(const QString &version) { m_version = version; }
-
-void QmlHelper::setCurrentLoadBarPart(int v) {
-    if (m_currentLoadBarPart == v)
-        return;
-    m_currentLoadBarPart = v;
-    emit currentLoadBarPartChanged();
-}
 
 void QmlHelper::setDroppedTablePath(const QString &path) {
     if (m_droppedTablePath == path)

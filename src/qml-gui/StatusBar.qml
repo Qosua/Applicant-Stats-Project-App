@@ -56,6 +56,7 @@ Rectangle {
                 }
 
                 Rectangle {
+                    visible: progressHandler.active
                     Layout.alignment: Qt.AlignVCenter
                     Layout.fillWidth: true
                     Layout.preferredHeight: parent.height / 3.8
@@ -69,7 +70,6 @@ Rectangle {
                         color: Colors.accentColor
                         height: parent.height
                         radius: parent.height
-                        visible: progressHandler.active
                         width: parent.width * progressHandler.progress
                     }
                 }

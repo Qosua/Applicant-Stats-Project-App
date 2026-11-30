@@ -29,13 +29,12 @@ find_package(Qt6 COMPONENTS
 
 add_executable(ApplicantStatsProject
 
-        src/data-processing/cache-manager.h
-        src/data-processing/magic-hat.h
+        src/admission-process/cache-manager.h
+        src/admission-process/magic-hat.h
 
         src/app-utils/app-paths-manager.h
         src/app-utils/qml-helper.h
         src/database/database-manager.h
-        src/app-utils/scripts.h
         src/app-utils/logger.h
         src/windows-controlling/progress-handler.h
 
@@ -57,8 +56,8 @@ add_executable(ApplicantStatsProject
 ###########################################################
         src/main.cpp
 
-        src/data-processing/cache-manager.cpp
-        src/data-processing/magic-hat.cpp
+        src/admission-process/cache-manager.cpp
+        src/admission-process/magic-hat.cpp
 
         src/app-utils/app-paths-manager.cpp
         src/app-utils/qml-helper.cpp

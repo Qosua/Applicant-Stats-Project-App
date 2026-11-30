@@ -5,10 +5,10 @@
 #include <QSortFilterProxyModel>
 #include <QThread>
 
+#include "admission-process/cache-manager.h"
 #include "app-utils/app-paths-manager.h"
 #include "app-utils/logger.h"
 #include "app-utils/qml-helper.h"
-#include "data-processing/cache-manager.h"
 #include "database/database-manager.h"
 #include "models/entry-commisions-list-model.h"
 #include "models/stats-page-model.h"

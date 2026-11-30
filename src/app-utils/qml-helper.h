@@ -17,8 +17,6 @@ class QmlHelper : public QObject {
                WRITE setDroppedTablePath NOTIFY droppedTablePathChanged)
     Q_PROPERTY(QString currentTablePath READ currentTablePath
                WRITE setCurrentTablePath NOTIFY currentTablePathChanged)
-    Q_PROPERTY(double currentLoadBarPart READ currentLoadBarPart
-               WRITE setCurrentLoadBarPart NOTIFY currentLoadBarPartChanged)
 
 public:
     explicit QmlHelper(QObject *parent = nullptr);
@@ -31,20 +29,17 @@ public:
 
     QString currentTablePath() const;
     QString appVersion() const;
-    double currentLoadBarPart() const;
     QString droppedTablePath() const;
     QString droppedTableName() const;
 
     void setCurrentTablePath(const QString &path);
     void setAppVersion(const QString &version);
-    void setCurrentLoadBarPart(int v);
     void setDroppedTablePath(const QString &path);
     void setDroppedTableName(const QString &name);
 
 signals:
     void sendSignalToProceedTable(const QString &tableName, const QVariantList &infoList);
     void currentTablePathChanged();
-    void currentLoadBarPartChanged();
     void droppedTablePathChanged();
     void droppedTableNameChanged();
 
@@ -53,7 +48,6 @@ private:
     QString m_currentTablePath;
     QString m_droppedTablePath;
     QString m_droppedTableName;
-    double m_currentLoadBarPart = 0.8;
 };
 
 #endif  // APPLICANTSTATSPROJECT_QMLHELPER_H

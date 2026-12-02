@@ -110,6 +110,7 @@ qt_add_qml_module(ApplicantStatsProject
         src/qml-gui/components/PageButton.qml
         src/qml-gui/components/ScoreDist.qml
         src/qml-gui/components/CustomComboBox.qml
+        src/qml-gui/components/AppButton.qml
 
         src/qml-gui/windows/NewTableSetter.qml
         src/qml-gui/windows/SettingsPage.qml

@@ -43,16 +43,17 @@ Button {
         }
     }
     contentItem: RowLayout {
-        anchors.fill: parent
-        spacing: 6
+        spacing: root.iconSource !== "" ? 6 : 0
 
         Image {
             Layout.preferredHeight: root.iconHeight
-            Layout.preferredWidth: root.iconWidth
+            Layout.preferredWidth: root.iconSource !== "" ? root.iconWidth : 0
+            Layout.alignment: Qt.AlignVCenter
             fillMode: Image.PreserveAspectFit
             source: root.iconSource
-            visible: source !== ""
+            visible: root.iconSource !== ""
         }
+
         Text {
             Layout.fillWidth: true
             Layout.alignment: Qt.AlignVCenter
@@ -63,6 +64,7 @@ Button {
             color: root.textColor
             text: root.text
             visible: text !== ""
+            elide: Text.ElideRight
         }
     }
 

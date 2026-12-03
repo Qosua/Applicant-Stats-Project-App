@@ -191,7 +191,8 @@ Item {
                         Layout.fillHeight: true
                     }
                     AppButton{
-                        text: "Home"
+
+                        text: "Mewwwwwwwwwwwwwwww"
                         toolTipText: "Возвращение досой"
                     }
                 }

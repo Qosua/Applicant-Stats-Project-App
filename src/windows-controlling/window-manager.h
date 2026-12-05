@@ -6,35 +6,39 @@
 #include <QQmlApplicationEngine>
 #include <QQmlComponent>
 #include <QQmlContext>
+#include <QQuickStyle>
 #include <QQuickWindow>
 
 #include "src/app-utils/qml-helper.h"
 
-class WindowManager : public QObject{
+class WindowManager : public QObject
+{
     Q_OBJECT
 
-    Q_PROPERTY(bool isMainWindowShadowed READ isMainWindowShadowed
-               WRITE setMainWindowShadow NOTIFY currentMainWindowShadowChanged)
+    Q_PROPERTY(
+        bool isMainWindowShadowed READ isMainWindowShadowed WRITE setMainWindowShadow NOTIFY
+            currentMainWindowShadowChanged)
 public:
-    static WindowManager& instance();
-    static void init(QQmlApplicationEngine* engine, QObject* parent = nullptr);
+    static WindowManager& instance() noexcept;
+    static void init(QObject* parent = nullptr) noexcept;
+    void addObjectToQmlContext(const QString& nameInQml, QObject* object) const;
+    void loadMainWindow();
 
-    Q_INVOKABLE void openNewTableSetterWindow();
+    Q_INVOKABLE
+    void openNewTableSetterWindow() noexcept;
 
-    bool isMainWindowShadowed() const;
+    [[nodiscard]] bool isMainWindowShadowed() const noexcept;
 
-    void setMainWindowShadow(bool flag);
+    void setMainWindowShadow(bool flag) noexcept;
 
 signals:
     void currentMainWindowShadowChanged();
 
 private:
-    WindowManager() = default;
-    WindowManager(const WindowManager&) = delete;
+    WindowManager() noexcept = default;
 
-    QQmlApplicationEngine* m_engine;
+    std::unique_ptr<QQmlApplicationEngine> m_engine = nullptr;
     bool m_isMainWindowShadowed = false;
-
 };
 
-#endif  // APPLICANTSTATSPROJECT_WINDOWMANAGER_H
+#endif // APPLICANTSTATSPROJECT_WINDOWMANAGER_H

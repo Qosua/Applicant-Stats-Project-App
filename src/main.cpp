@@ -94,23 +94,18 @@ int main(int argc, char* argv[])
     proxyModel.setSourceModel(&tablesListModel);
     proxyModel.setSortRole(TablesListModel::TablesListRoles::tableNameRole);
 
-    //----Объекты ответственные за весь визуал программы-------------
-    QQmlApplicationEngine engine;
-    WindowManager::init(&engine);
-    QQuickStyle::setStyle("Basic");
-
     //----передача объектов для qml в его контекст (можно воспринимать как глобальную область видимости)
-    engine.rootContext()->setContextProperty("sortFilterProxyModel", &proxyModel);
-    engine.rootContext()->setContextProperty("tablesListModel", &tablesListModel);
-    engine.rootContext()->setContextProperty("qmlHelper", &qmlHelper);
-    engine.rootContext()->setContextProperty("progressHandler", &progressHandler);
-    engine.rootContext()->setContextProperty("windowManager", &WindowManager::instance());
-    engine.rootContext()->setContextProperty("treeViewModel", &treeViewModel);
-    engine.rootContext()->setContextProperty("statsPageModel", &statsPageModel);
-    engine.rootContext()->setContextProperty("entryCommisionsListModel", &entryModel);
-    engine.rootContext()->setContextProperty("applicantsListModel", statsPageModel.getApplicantsListModel().get());
-    engine.rootContext()->setContextProperty("Colors", &themeManager);
-    engine.loadFromModule("ApplicantStatsProjectModule", "Main");
+    WindowManager::instance().init();
+    WindowManager::instance().addObjectToQmlContext("sortFilterProxyModel", &proxyModel);
+    WindowManager::instance().addObjectToQmlContext("tablesListModel", &tablesListModel);
+    WindowManager::instance().addObjectToQmlContext("qmlHelper", &qmlHelper);
+    WindowManager::instance().addObjectToQmlContext("progressHandler", &progressHandler);
+    WindowManager::instance().addObjectToQmlContext("treeViewModel", &treeViewModel);
+    WindowManager::instance().addObjectToQmlContext("statsPageModel", &statsPageModel);
+    WindowManager::instance().addObjectToQmlContext("entryCommisionsListModel", &entryModel);
+    WindowManager::instance().addObjectToQmlContext("applicantsListModel", statsPageModel.getApplicantsListModel().get());
+    WindowManager::instance().addObjectToQmlContext("Colors", &themeManager);
+    WindowManager::instance().loadMainWindow();
 
     int ret = QApplication::exec();
 

@@ -94,7 +94,7 @@ int main(int argc, char* argv[])
     proxyModel->setSortRole(TablesListModel::TablesListRoles::tableNameRole);
 
     //----передача объектов для qml в его контекст (можно воспринимать как глобальную область видимости)
-    WindowManager::instance().init();
+    WindowManager::init();
     WindowManager::instance().addObjectToQmlContext("sortFilterProxyModel", proxyModel);
     WindowManager::instance().addObjectToQmlContext("tablesListModel", tablesListModel);
     WindowManager::instance().addObjectToQmlContext("qmlHelper", qmlHelper);
@@ -104,7 +104,7 @@ int main(int argc, char* argv[])
     WindowManager::instance().addObjectToQmlContext("entryCommisionsListModel", entryModel);
     WindowManager::instance().addObjectToQmlContext("applicantsListModel", statsPageModel->getApplicantsListModel().get());
     WindowManager::instance().addObjectToQmlContext("Colors", themeManager);
-    WindowManager::instance().loadMainWindow();
+    WindowManager::loadMainWindow();
 
     int ret = QApplication::exec();
 

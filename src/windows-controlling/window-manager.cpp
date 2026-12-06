@@ -4,7 +4,7 @@ void WindowManager::init(QObject* parent) noexcept
 {
     WindowManager::instance().m_engine = std::make_unique<QQmlApplicationEngine>(parent);
     WindowManager::instance().addObjectToQmlContext("windowManager", &WindowManager::instance());
-    //QQuickStyle::setStyle("Basic");
+    QQuickStyle::setStyle("Basic");
 }
 
 WindowManager& WindowManager::instance() noexcept
@@ -17,7 +17,8 @@ void WindowManager::openNewTableSetterWindow() noexcept
 {
     static QQuickWindow* m_tableSetterWindow = nullptr;
 
-    if (m_tableSetterWindow) {
+    if (m_tableSetterWindow)
+    {
         this->setMainWindowShadow(true);
         m_tableSetterWindow->show();
         m_tableSetterWindow->raise();
@@ -30,9 +31,11 @@ void WindowManager::openNewTableSetterWindow() noexcept
 
     m_tableSetterWindow = qobject_cast<QQuickWindow*>(component.create(m_engine->rootContext()));
 
-    if (!m_engine->rootObjects().isEmpty()) {
+    if (!m_engine->rootObjects().isEmpty())
+    {
         auto mainWindow = qobject_cast<QQuickWindow*>(m_engine->rootObjects().first());
-        if (mainWindow) {
+        if (mainWindow)
+        {
             m_tableSetterWindow->setTransientParent(mainWindow);
             this->setMainWindowShadow(true);
         }
@@ -40,6 +43,7 @@ void WindowManager::openNewTableSetterWindow() noexcept
 
     m_tableSetterWindow->show();
 }
+
 bool WindowManager::isMainWindowShadowed() const noexcept
 {
     return m_isMainWindowShadowed;
@@ -55,6 +59,7 @@ void WindowManager::addObjectToQmlContext(const QString& nameInQml, QObject* obj
 {
     m_engine->rootContext()->setContextProperty(nameInQml, object);
 }
+
 void WindowManager::loadMainWindow()
 {
     WindowManager::instance().m_engine->loadFromModule("ApplicantStatsProjectModule", "Main");

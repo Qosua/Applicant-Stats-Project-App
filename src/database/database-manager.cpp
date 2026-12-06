@@ -8,13 +8,9 @@
 #include "../app-utils/app-paths-manager.h"
 
 namespace {
-
-// NOTE: the create-*.sql files were not available when the CRUD was written, so the column names of
-// current_table_presets are ASSUMED. If they differ in your schema, change only these two constants.
-const QString kPresetTableCol = QStringLiteral("table_name");
+const QString kPresetTableCol = QStringLiteral("tableName");
 const QString kPresetCommisionCol = QStringLiteral("entry_commision_id");
 
-// Text columns of columns_mapping, in the same order as ColumnsMapping fields (see toValues / fromQuery).
 const char* const kMappingColumns[] = {
     "unique_code",
     "score",
@@ -34,6 +30,8 @@ const char* const kMappingColumns[] = {
 };
 constexpr int kMappingColumnsCount = 15;
 
+/// Собирает названия текстовых колонок columns_mapping через запятую для подстановки в SQL
+/// @return QString
 QString mappingColumnsList()
 {
     QStringList cols;
@@ -42,26 +40,33 @@ QString mappingColumnsList()
     return cols.join(QStringLiteral(", "));
 }
 
+/// Раскладывает поля ColumnsMapping в список значений в порядке kMappingColumns
+/// @param const ColumnsMapping& m структура соответствия колонок
+/// @return QStringList
 QStringList toValues(const ColumnsMapping& m)
 {
-    return {m.uniqueCode,
-            m.score,
-            m.achivmentsScore,
-            m.subjectOne,
-            m.subjectTwo,
-            m.subjectThree,
-            m.priorityNumber,
-            m.consent,
-            m.competitionGroup,
-            m.phoneNumber,
-            m.email,
-            m.fio,
-            m.bvi,
-            m.facultyName,
-            m.isAttended};
+    return {
+        m.uniqueCode,
+        m.score,
+        m.achivmentsScore,
+        m.subjectOne,
+        m.subjectTwo,
+        m.subjectThree,
+        m.priorityNumber,
+        m.consent,
+        m.competitionGroup,
+        m.phoneNumber,
+        m.email,
+        m.fio,
+        m.bvi,
+        m.facultyName,
+        m.isAttended};
 }
 
-// Expects the query to select: entry_commision_id, <kMappingColumns...>
+/// Собирает ColumnsMapping из текущей строки запроса
+/// @param const QSqlQuery& q запрос, который выбирает entry_commision_id, а затем колонки в порядке
+///                          kMappingColumns
+/// @return ColumnsMapping
 ColumnsMapping mappingFromQuery(const QSqlQuery& q)
 {
     ColumnsMapping m;
@@ -84,12 +89,16 @@ ColumnsMapping mappingFromQuery(const QSqlQuery& q)
     return m;
 }
 
+/// Возвращает начало SELECT для columns_mapping (без WHERE), порядок колонок совпадает с mappingFromQuery
+/// @return QString
 QString mappingSelect()
 {
     return QStringLiteral("SELECT entry_commision_id, ") + mappingColumnsList() + QStringLiteral(" FROM columns_mapping");
 }
 
-// Expects: id, uni_name, is_bachelor, year
+/// Собирает EntryCommision из текущей строки запроса
+/// @param const QSqlQuery& q запрос, который выбирает id, uni_name, is_bachelor, year
+/// @return EntryCommision
 EntryCommision commisionFromQuery(const QSqlQuery& q)
 {
     EntryCommision e;
@@ -100,7 +109,10 @@ EntryCommision commisionFromQuery(const QSqlQuery& q)
     return e;
 }
 
-// Expects: rowid, entry_commision_id, code, department, profile_name, study_form, study_type, kcp_count
+/// Собирает KcpRecord из текущей строки запроса
+/// @param const QSqlQuery& q запрос, который выбирает rowid, entry_commision_id, code, department,
+///                          profile_name, study_form, study_type, kcp_count
+/// @return KcpRecord
 KcpRecord kcpFromQuery(const QSqlQuery& q)
 {
     KcpRecord r;
@@ -115,9 +127,16 @@ KcpRecord kcpFromQuery(const QSqlQuery& q)
     return r;
 }
 
+// Начало SELECT для kcp (без WHERE), порядок колонок совпадает с kcpFromQuery.
+// rowid служит id записи (совпадает с id, если в таблице есть INTEGER PRIMARY KEY)
 const QString kKcpSelect = QStringLiteral(
     "SELECT rowid, entry_commision_id, code, department, profile_name, study_form, study_type, kcp_count FROM kcp");
 
+/// Привязывает поля KcpRecord (кроме id) к плейсхолдерам запроса к kcp
+/// @param QSqlQuery& q подготовленный запрос с плейсхолдерами :commisionId, :code, :department, :profile,
+///                     :form, :type, :count
+/// @param const KcpRecord& r запись, значения которой привязываются
+/// @return void
 void bindKcp(QSqlQuery& q, const KcpRecord& r)
 {
     q.bindValue(":commisionId", r.entryCommisionId);
@@ -129,7 +148,7 @@ void bindKcp(QSqlQuery& q, const KcpRecord& r)
     q.bindValue(":count", r.kcpCount);
 }
 
-}  // namespace
+} // namespace
 
 DataBaseManager& DataBaseManager::instance()
 {
@@ -322,9 +341,7 @@ bool DataBaseManager::checkOpen() const
     return true;
 }
 
-// ===========================================================================
-// CRUD: entry_commisions
-// ===========================================================================
+//----CRUD: entry_commisions-------------------------------------
 
 int DataBaseManager::createEntryCommision(const EntryCommision& commision)
 {
@@ -342,6 +359,7 @@ int DataBaseManager::createEntryCommision(const EntryCommision& commision)
         return -1;
     }
 
+    // id вставленной записи, назначенный SQLite
     return query.lastInsertId().toInt();
 }
 
@@ -400,6 +418,7 @@ bool DataBaseManager::updateEntryCommision(const EntryCommision& commision)
         return false;
     }
 
+    // ноль затронутых строк означает, что записи с таким ключом нет
     if (query.numRowsAffected() <= 0) {
         qWarning() << "DataBaseManager: entry commision not found, id =" << commision.id;
         return false;
@@ -418,7 +437,8 @@ bool DataBaseManager::deleteEntryCommision(int id)
         return false;
     }
 
-    // Dependent rows first, so the result does not depend on ON DELETE CASCADE in the schema.
+    // сначала удаляются зависимые записи, чтобы результат не зависел от ON DELETE CASCADE в схеме,
+    // и только потом сама комиссия
     const QStringList statements = {
         QStringLiteral("DELETE FROM kcp WHERE entry_commision_id = :id"),
         QStringLiteral("DELETE FROM columns_mapping WHERE entry_commision_id = :id"),
@@ -426,6 +446,8 @@ bool DataBaseManager::deleteEntryCommision(int id)
         QStringLiteral("DELETE FROM entry_commisions WHERE id = :id"),
     };
 
+    // запросы выполняются по очереди в одной транзакции, число удалённых строк последнего запроса
+    // показывает, существовала ли комиссия
     QSqlQuery query(m_db);
     int lastAffected = 0;
     for (const QString& sql : statements) {
@@ -454,21 +476,20 @@ bool DataBaseManager::deleteEntryCommision(int id)
     return true;
 }
 
-// ===========================================================================
-// CRUD: columns_mapping
-// ===========================================================================
+//----CRUD: columns_mapping--------------------------------------
 
 bool DataBaseManager::createColumnsMapping(const ColumnsMapping& mapping)
 {
     if (!checkOpen())
         return false;
 
-    // The table has no unique constraint, so guard against duplicates here.
+    // в таблице нет ограничения уникальности, поэтому дубликаты отсекаются здесь
     if (getColumnsMapping(mapping.entryCommisionId).has_value()) {
         qWarning() << "DataBaseManager: columns mapping already exists for commision" << mapping.entryCommisionId;
         return false;
     }
 
+    // плейсхолдеры :v0...:v14 по числу текстовых колонок
     QStringList placeholders;
     for (int i = 0; i < kMappingColumnsCount; ++i)
         placeholders << QStringLiteral(":v%1").arg(i);
@@ -532,6 +553,7 @@ bool DataBaseManager::updateColumnsMapping(const ColumnsMapping& mapping)
     if (!checkOpen())
         return false;
 
+    // части SET вида "колонка = :vN"
     QStringList assignments;
     for (int i = 0; i < kMappingColumnsCount; ++i)
         assignments << QStringLiteral("%1 = :v%2").arg(QString::fromLatin1(kMappingColumns[i])).arg(i);
@@ -549,6 +571,7 @@ bool DataBaseManager::updateColumnsMapping(const ColumnsMapping& mapping)
         return false;
     }
 
+    // ноль затронутых строк означает, что записи с таким ключом нет
     if (query.numRowsAffected() <= 0) {
         qWarning() << "DataBaseManager: columns mapping not found for commision" << mapping.entryCommisionId;
         return false;
@@ -571,12 +594,11 @@ bool DataBaseManager::deleteColumnsMapping(int entryCommisionId)
         return false;
     }
 
+    // false, если записи с таким ключом не нашлось
     return query.numRowsAffected() > 0;
 }
 
-// ===========================================================================
-// CRUD: current_table_presets
-// ===========================================================================
+//----CRUD: current_table_presets--------------------------------
 
 bool DataBaseManager::createTablePreset(const TablePreset& preset)
 {
@@ -603,8 +625,8 @@ std::optional<TablePreset> DataBaseManager::getTablePreset(const QString& tableN
         return std::nullopt;
 
     QSqlQuery query(m_db);
-    query.prepare(QStringLiteral("SELECT %1, %2 FROM current_table_presets WHERE %1 = :name")
-                      .arg(kPresetTableCol, kPresetCommisionCol));
+    query.prepare(
+        QStringLiteral("SELECT %1, %2 FROM current_table_presets WHERE %1 = :name").arg(kPresetTableCol, kPresetCommisionCol));
     query.bindValue(":name", tableName);
 
     if (!query.exec()) {
@@ -624,7 +646,8 @@ QList<TablePreset> DataBaseManager::getAllTablePresets() const
         return {};
 
     QSqlQuery query(m_db);
-    if (!query.exec(QStringLiteral("SELECT %1, %2 FROM current_table_presets ORDER BY %1").arg(kPresetTableCol, kPresetCommisionCol))) {
+    if (!query.exec(
+            QStringLiteral("SELECT %1, %2 FROM current_table_presets ORDER BY %1").arg(kPresetTableCol, kPresetCommisionCol))) {
         qCritical() << "SQL ERROR" << query.lastError().text();
         return {};
     }
@@ -642,8 +665,8 @@ bool DataBaseManager::updateTablePreset(const TablePreset& preset)
         return false;
 
     QSqlQuery query(m_db);
-    query.prepare(QStringLiteral("UPDATE current_table_presets SET %2 = :id WHERE %1 = :name")
-                      .arg(kPresetTableCol, kPresetCommisionCol));
+    query.prepare(
+        QStringLiteral("UPDATE current_table_presets SET %2 = :id WHERE %1 = :name").arg(kPresetTableCol, kPresetCommisionCol));
     query.bindValue(":id", preset.entryCommisionId);
     query.bindValue(":name", preset.tableName);
 
@@ -652,6 +675,7 @@ bool DataBaseManager::updateTablePreset(const TablePreset& preset)
         return false;
     }
 
+    // ноль затронутых строк означает, что записи с таким ключом нет
     if (query.numRowsAffected() <= 0) {
         qWarning() << "DataBaseManager: table preset not found:" << preset.tableName;
         return false;
@@ -675,6 +699,7 @@ bool DataBaseManager::renameTablePreset(const QString& oldName, const QString& n
         return false;
     }
 
+    // ноль затронутых строк означает, что записи с таким ключом нет
     if (query.numRowsAffected() <= 0) {
         qWarning() << "DataBaseManager: table preset not found:" << oldName;
         return false;
@@ -697,12 +722,11 @@ bool DataBaseManager::deleteTablePreset(const QString& tableName)
         return false;
     }
 
+    // false, если записи с таким ключом не нашлось
     return query.numRowsAffected() > 0;
 }
 
-// ===========================================================================
-// CRUD: kcp
-// ===========================================================================
+//----CRUD: kcp--------------------------------------------------
 
 int DataBaseManager::createKcp(const KcpRecord& record)
 {
@@ -720,6 +744,7 @@ int DataBaseManager::createKcp(const KcpRecord& record)
         return -1;
     }
 
+    // id вставленной записи, назначенный SQLite
     return query.lastInsertId().toInt();
 }
 
@@ -749,7 +774,9 @@ QList<KcpRecord> DataBaseManager::getKcpByCommision(int entryCommisionId) const
         return {};
 
     QSqlQuery query(m_db);
-    query.prepare(kKcpSelect + QStringLiteral(" WHERE entry_commision_id = :id ORDER BY department, code, profile_name, study_form, study_type"));
+    query.prepare(
+        kKcpSelect
+        + QStringLiteral(" WHERE entry_commision_id = :id ORDER BY department, code, profile_name, study_form, study_type"));
     query.bindValue(":id", entryCommisionId);
 
     if (!query.exec()) {
@@ -770,7 +797,8 @@ QList<KcpRecord> DataBaseManager::getAllKcp() const
         return {};
 
     QSqlQuery query(m_db);
-    if (!query.exec(kKcpSelect + QStringLiteral(" ORDER BY entry_commision_id, department, code, profile_name, study_form, study_type"))) {
+    if (!query.exec(
+            kKcpSelect + QStringLiteral(" ORDER BY entry_commision_id, department, code, profile_name, study_form, study_type"))) {
         qCritical() << "SQL ERROR" << query.lastError().text();
         return {};
     }
@@ -800,6 +828,7 @@ bool DataBaseManager::updateKcp(const KcpRecord& record)
         return false;
     }
 
+    // ноль затронутых строк означает, что записи с таким ключом нет
     if (query.numRowsAffected() <= 0) {
         qWarning() << "DataBaseManager: kcp record not found, id =" << record.id;
         return false;
@@ -822,6 +851,7 @@ bool DataBaseManager::deleteKcp(int id)
         return false;
     }
 
+    // false, если записи с таким ключом не нашлось
     return query.numRowsAffected() > 0;
 }
 

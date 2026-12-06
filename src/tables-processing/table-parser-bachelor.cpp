@@ -29,8 +29,7 @@ void TableParserBachelor::parseTable()
 
     auto reportError = [&](int row, const QString& column, TableParserError err) {
         if (++errorStats[column][err] == 1)
-            qWarning() << "TableParser: " << parseErrorName(err) << " in column " << column << " - first at row "
-                       << row;
+            qWarning() << "TableParser: " << parseErrorName(err) << " in column " << column << " - first at row " << row;
     };
 
     for (int i = 2; m_applicantsTable->read(i, 1).isValid(); ++i) {
@@ -174,20 +173,19 @@ void TableParserBachelor::parseTable()
 
     *m_applicantsList = tempHash.values();
 
-    qInfo() << "TableParser summary:" << m_tablePath << "| rows:" << rowsTotal
-            << "| applicants:" << m_applicantsList->size() << "| priorities added:" << prioritiesAdded
-            << "| not admitted:" << rowsNotAdmitted << "| skipped by errors:" << rowsSkipped;
+    qInfo() << "TableParser summary:" << m_tablePath << "| rows:" << rowsTotal << "| applicants:" << m_applicantsList->size()
+            << "| priorities added:" << prioritiesAdded << "| not admitted:" << rowsNotAdmitted
+            << "| skipped by errors:" << rowsSkipped;
 
     for (auto col = errorStats.cbegin(); col != errorStats.cend(); ++col)
         for (auto err = col->cbegin(); err != col->cend(); ++err)
-            qWarning() << "TableParser:" << parseErrorName(err.key()) << "in column" << col.key() << "-" << err.value()
-                       << "of" << rowsTotal << "rows";
+            qWarning() << "TableParser:" << parseErrorName(err.key()) << "in column" << col.key() << "-" << err.value() << "of"
+                       << rowsTotal << "rows";
 }
 
-std::shared_ptr<QList<Applicant>> TableParserBachelor::getApplicants(
-    ApplicantsFilterFlags flag, StudyType priorityToDelete) const
+std::shared_ptr<QList<Applicant>> TableParserBachelor::getApplicants(ApplicantsFilterFlags flag, StudyType priorityToDelete) const
 {
-    std::shared_ptr<QList<Applicant>> newList = std::make_shared<QList<Applicant>>();
+    auto newList = std::make_shared<QList<Applicant>>();
 
     if (flag == ApplicantsFilterFlags::All) {
         *newList = *m_applicantsList;

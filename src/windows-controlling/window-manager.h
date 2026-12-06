@@ -17,12 +17,13 @@ class WindowManager : public QObject
 
     Q_PROPERTY(
         bool isMainWindowShadowed READ isMainWindowShadowed WRITE setMainWindowShadow NOTIFY
-            currentMainWindowShadowChanged)
+        currentMainWindowShadowChanged)
+
 public:
     static WindowManager& instance() noexcept;
     static void init(QObject* parent = nullptr) noexcept;
     void addObjectToQmlContext(const QString& nameInQml, QObject* object) const;
-    void loadMainWindow();
+    static void loadMainWindow();
 
     Q_INVOKABLE
     void openNewTableSetterWindow() noexcept;
@@ -31,7 +32,8 @@ public:
 
     void setMainWindowShadow(bool flag) noexcept;
 
-signals:
+    signals :
+    
     void currentMainWindowShadowChanged();
 
 private:

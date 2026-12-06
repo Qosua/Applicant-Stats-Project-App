@@ -19,41 +19,46 @@ void CacheManager::processTableHandle(const QString& tableName, const QVariantLi
             continue;
 
         if (parts[1] == tableLastChangeDate(tableName)) {
-            auto data = loadCache(tableName, infoList);
-            emit sendProceededData(data);
+            auto [faculties, applicantsList] = loadCache(tableName, infoList);
+            emit sendProceededData(faculties);
+            emit sendAllApplicantsData(applicantsList);
             return;
         }
     }
 
-    auto data = makeCache(tableName, infoList);
-    emit sendProceededData(data);
+    auto [faculties, applicantsList] = makeCache(tableName, infoList);
+    emit sendProceededData(faculties);
+    emit sendAllApplicantsData(applicantsList);
 }
 
-std::shared_ptr<QList<FacultyDirection>> CacheManager::loadCache(const QString& tableName, const QVariantList& infoList)
+std::pair<std::shared_ptr<QList<FacultyDirection>>, std::shared_ptr<QList<Applicant>>> CacheManager::loadCache(
+    const QString& tableName, const QVariantList& infoList)
 {
     emit waitForFinish();
 
     auto data = std::make_shared<QList<FacultyDirection>>();
+    auto allList = std::make_shared<QList<Applicant>>();
 
     QFile file(
-        AppPathsManager::cachePath + +"/cache_" + tableLastChangeDate(tableName) + "_"
-        + tableNameInCache(tableName, infoList));
+        AppPathsManager::cachePath + +"/cache_" + tableLastChangeDate(tableName) + "_" + tableNameInCache(tableName, infoList));
 
     if (!file.open(QIODevice::ReadOnly)) {
         qCritical() << file.errorString();
-        return nullptr;
+        return {nullptr, nullptr};
     }
 
     QDataStream stream(&file);
     stream.setVersion(QDataStream::Qt_6_8);
 
     stream >> *data;
+    stream >> *allList;
 
     emit finished();
-    return data;
+    return {data, allList};
 }
 
-std::shared_ptr<QList<FacultyDirection>> CacheManager::makeCache(const QString& tableName, const QVariantList& infoList)
+std::pair<std::shared_ptr<QList<FacultyDirection>>, std::shared_ptr<QList<Applicant>>> CacheManager::makeCache(
+    const QString& tableName, const QVariantList& infoList)
 {
     emit waitForFinish();
 
@@ -68,8 +73,8 @@ std::shared_ptr<QList<FacultyDirection>> CacheManager::makeCache(const QString& 
     parserBachelor.setEntryCommisionInfo(entryCommisionName, isBachelor, year);
     parserBachelor.parseTable();
 
-    std::shared_ptr<QList<Applicant>> applicantsList
-        = parserBachelor.getApplicants(ApplicantsFilterFlags::AdmissionsTrue, StudyType::NonBudget);
+    auto applicantsList = parserBachelor.getApplicants(ApplicantsFilterFlags::AdmissionsTrue, StudyType::NonBudget);
+    auto allList = parserBachelor.getApplicants(ApplicantsFilterFlags::All, StudyType::NoOne);
 
     magicHatBachelor.setKCPFromDB(entryCommisionName, isBachelor, year);
     magicHatBachelor.setApplicantsList(std::move(applicantsList));
@@ -80,18 +85,20 @@ std::shared_ptr<QList<FacultyDirection>> CacheManager::makeCache(const QString& 
 
     auto data = magicHatBachelor.faculties();
 
-    saveCache(data, tableName, infoList);
+    saveCache(data, allList, tableName, infoList);
 
     emit finished();
-    return data;
+    return {data, allList};
 }
 
 void CacheManager::saveCache(
-    const std::shared_ptr<QList<FacultyDirection>>& data, const QString& tableName, const QVariantList& infoList)
+    std::shared_ptr<QList<FacultyDirection>> facultyDirection,
+    std::shared_ptr<QList<Applicant>> allApplicants,
+    const QString& tableName,
+    const QVariantList& infoList)
 {
     QFile file(
-        AppPathsManager::cachePath + "/cache_" + tableLastChangeDate(tableName) + "_"
-        + tableNameInCache(tableName, infoList));
+        AppPathsManager::cachePath + "/cache_" + tableLastChangeDate(tableName) + "_" + tableNameInCache(tableName, infoList));
 
     if (!file.open(QIODevice::WriteOnly)) {
         qCritical() << file.errorString();
@@ -101,7 +108,8 @@ void CacheManager::saveCache(
     QDataStream stream(&file);
     stream.setVersion(QDataStream::Qt_6_8);
 
-    stream << *data;
+    stream << *facultyDirection;
+    stream << *allApplicants;
 
     file.close();
 }

@@ -15,6 +15,7 @@ enum class StudyType {
     SpecialRight,
     Kvot,
     CompanySponsor,
+    NoOne,
     Error,
     Uninitialized,
 };

@@ -53,7 +53,7 @@ add_executable(ApplicantStatsProject
         src/models/stats-page-model.h
         src/models/applicants-list-model.h
         src/models/entry-commisions-list-model.h
-###########################################################
+        ###########################################################
         src/main.cpp
 
         src/admission-process/cache-manager.cpp
@@ -79,13 +79,13 @@ add_executable(ApplicantStatsProject
         src/models/stats-page-model.cpp
         src/models/applicants-list-model.cpp
         src/models/entry-commisions-list-model.cpp
-#########################################################
+        #########################################################
         resources.qrc
         src/theme-managging/theme-manager.cpp
         src/theme-managging/theme-manager.h
         src/tables-processing/table-converter.cpp
         src/tables-processing/table-converter.h
-#########################################################
+        #########################################################
 )
 
 qt_add_qml_module(ApplicantStatsProject

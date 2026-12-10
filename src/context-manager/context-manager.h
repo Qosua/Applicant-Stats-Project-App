@@ -58,10 +58,10 @@ private:
     std::shared_ptr<const QList<Applicant>> m_applicants = nullptr;
     QString m_currentChosenFacultyName = QString();
     QString m_currentChosenDirectionName = QString();
-    QString m_currentTableName = "NO CURRENT TABLE";
-    QString m_currentTablePath = "NO CURRENT TABLE PATH";
-    QString m_currentTablePresetName = "NO TABLE PRESET";
-    QString m_appVersion = "NO APP VERSION";
+    QString m_currentTableName = QString();
+    QString m_currentTablePath = QString();
+    QString m_currentTablePresetName = QString();
+    QString m_appVersion = QString();
 };
 
 #endif //APPLICANTSTATSPROJECT_CONTEXTMANAGER_H

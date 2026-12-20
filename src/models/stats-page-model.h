@@ -1,9 +1,14 @@
 #ifndef APPLICANTSTATSPROJECT_STATSPAGEMODEL_H
 #define APPLICANTSTATSPROJECT_STATSPAGEMODEL_H
 
-#include <QAbstractListModel>
-#include <QVariantMap>
+#include <array>
 #include <memory>
+#include <optional>
+
+#include <QList>
+#include <QObject>
+#include <QString>
+#include <QVariantMap>
 
 #include "../applicants-faculty-priority/faculty-direction.h"
 #include "../models/applicants-list-model.h"
@@ -13,10 +18,10 @@ constexpr int kMinScoreBucket = 110;
 constexpr int kMaxScoreBucket = 310;
 constexpr int kBucketStep = 10;
 constexpr int kBucketCount = (kMaxScoreBucket - kMinScoreBucket) / kBucketStep + 1;
-}  // namespace StatsConfig
+} // namespace StatsConfig
 
-struct DirectionStats {
-
+struct DirectionStats
+{
     QString name;
     QString code;
     QString facultyName;
@@ -35,8 +40,8 @@ struct DirectionStats {
     int sourceIndex = -1;
 };
 
-struct FacultyStats {
-
+struct FacultyStats
+{
     QString facultyName;
 
     int totalSize = 0;
@@ -48,24 +53,35 @@ struct FacultyStats {
     QList<int> directionIndices;
 };
 
-class StatsPageModel : public QObject {
+class StatsPageModel : public QObject
+{
     Q_OBJECT
+
 public:
-    StatsPageModel();
+    explicit StatsPageModel(QObject* parent = nullptr);
+    ~StatsPageModel() override = default;
 
+    StatsPageModel(const StatsPageModel&) = delete;
+    StatsPageModel& operator=(const StatsPageModel&) = delete;
+    StatsPageModel(StatsPageModel&&) = delete;
+    StatsPageModel& operator=(StatsPageModel&&) = delete;
+
+    [[nodiscard]] std::shared_ptr<ApplicantsListModel> getApplicantsListModel() const noexcept;
+
+    [[nodiscard]] Q_INVOKABLE QVariantMap directionStatsAt(int index) const;
+    [[nodiscard]] Q_INVOKABLE QVariantMap facultyStats(const QString& name) const;
+    Q_INVOKABLE void setLastChosenDirectionInfo(
+        const QString& lastChosenCode,
+        const QString& lastChosenDirectionName,
+        const QString& lastChosenStudyType,
+        const QString& lastChosenStudyForm);
+    Q_INVOKABLE void setLastChosenFacultyInfo(const QString& lastChosenFacultyName);
+
+public slots:
     void setFaculties(std::shared_ptr<QList<FacultyDirection>> data);
-    std::shared_ptr<ApplicantsListModel> getApplicantsListModel();
-
-    Q_INVOKABLE QMap<QString, QVariant> directionStatsAt(int index) const;
-    Q_INVOKABLE QMap<QString, QVariant> facultyStats(const QString &name) const;
-    Q_INVOKABLE void setLastChosenDirectionInfo(const QString & lastChosenCode, const QString & lastChosenDirectionName,
-                                                const QString & lastChosenStudyType, const QString & lastChosenStudyForm);
-    Q_INVOKABLE void setLastChosenFacultyInfo(const QString & lastChosenFacultyName);
-
-    std::shared_ptr<ApplicantsListModel> getApplicantsListModel() const;
 
 signals:
-    void loadDirectionPage(const int& index);
+    void loadDirectionPage(int index);
     void loadFacultyPage(const QString& facultyName);
     void nothingToLoad();
 
@@ -73,6 +89,7 @@ private:
     void rebuildDirectionStats();
     void rebuildFacultyStats();
     void gettingReadyPrevPage();
+    void clearLastChosenInfo() noexcept;
 
     std::shared_ptr<QList<FacultyDirection>> m_facultiesList;
     std::shared_ptr<ApplicantsListModel> m_applicantsListModel;
@@ -87,4 +104,4 @@ private:
     QString m_lastChosenFacultyName;
 };
 
-#endif  // APPLICANTSTATSPROJECT_STATSPAGEMODEL_H
+#endif // APPLICANTSTATSPROJECT_STATSPAGEMODEL_H

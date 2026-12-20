@@ -8,37 +8,39 @@ class ProgressHandler : public QObject
 {
     Q_OBJECT
 
-    Q_PROPERTY(double progress READ getProgress NOTIFY progressChanged CONSTANT)
-    Q_PROPERTY(QString processName READ getProcessName NOTIFY processChanged CONSTANT)
-    Q_PROPERTY(QString processMessage READ getProcessMessage NOTIFY messageChanged CONSTANT)
-    Q_PROPERTY(bool active READ isActive NOTIFY activeChanged CONSTANT)
-
-    double processProgress = 0.2; // [0,1]
-    bool active = false;
-    QString currentProcessName = "Unknow Process";
-    QString currentProcessMessage = "None";
+    Q_PROPERTY(double progress READ progress WRITE setProgress NOTIFY progressChanged)
+    Q_PROPERTY(QString processMessage READ processMessage WRITE setProcessMessage NOTIFY processMessageChanged)
+    Q_PROPERTY(bool active READ isActive WRITE setActive NOTIFY activeChanged)
 
 public:
     explicit ProgressHandler(QObject* parent = nullptr);
+    ~ProgressHandler() override = default;
 
-    void addProgressValue(const double& value);
-    void setProgress(const double& newProgress);
-    void setActive(const bool& arg);
+    ProgressHandler(const ProgressHandler&) = delete;
+    ProgressHandler& operator=(const ProgressHandler&) = delete;
+    ProgressHandler(ProgressHandler&&) = delete;
+    ProgressHandler& operator=(ProgressHandler&&) = delete;
 
-    [[nodiscard]] double getProgress() const;
-    [[nodiscard]] bool isActive() const;
+    [[nodiscard]] double progress() const noexcept;
+    [[nodiscard]] bool isActive() const noexcept;
+    [[nodiscard]] const QString& processMessage() const noexcept;
 
-    void setProcessName(const QString& name);
+public slots:
+    void addProgressValue(double value);
+    void setProgress(double newProgress);
+    void setActive(bool active);
     void setProcessMessage(const QString& message);
-
-    [[nodiscard]] QString getProcessName() const;
-    [[nodiscard]] QString getProcessMessage() const;
+    void reset();
 
 signals:
     void progressChanged(const double&);
-    void processChanged(const QString&);
-    void messageChanged(const QString&);
-    void activeChanged(const bool&);
+    void processMessageChanged(const QString& message);
+    void activeChanged(bool active);
+
+private:
+    double m_progress = 0.0;
+    bool m_active = false;
+    QString m_processMessage = QStringLiteral("None");
 };
 
 #endif // PROGRESS_HANDLER_H

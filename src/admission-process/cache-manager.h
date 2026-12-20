@@ -16,6 +16,14 @@ class CacheManager : public QObject
 {
     Q_OBJECT
 public:
+    explicit CacheManager(QObject* parent = nullptr);
+    ~CacheManager() override = default;
+
+    CacheManager(const CacheManager&) = delete;
+    CacheManager& operator=(const CacheManager&) = delete;
+    CacheManager(CacheManager&&) = delete;
+    CacheManager& operator=(CacheManager&&) = delete;
+
     void init();
 
     static QString tableNameInCache(const QString& tableName, const QVariantList& infoList);
@@ -27,6 +35,10 @@ signals:
     void sendAllApplicantsData(std::shared_ptr<QList<Applicant>> data);
     void waitForFinish();
     void finished();
+    void progressChanged(double progress);
+    void progressAdded(double delta);
+    void progressMessageChanged(const QString& message);
+    void processActiveChanged(bool active);
 
 private:
     void processTableHandle(const QString& tableName, const QVariantList& infoList);

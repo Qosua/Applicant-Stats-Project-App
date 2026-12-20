@@ -1,59 +1,63 @@
 #include "progress-handler.h"
 
+#include <algorithm>
+#include <QtGlobal>
+
 ProgressHandler::ProgressHandler(QObject* parent)
-    : QObject{parent}
+    : QObject(parent)
 {}
 
-void ProgressHandler::addProgressValue(const double& value)
+double ProgressHandler::progress() const noexcept
 {
-    setProgress(getProgress() + value);
+    return m_progress;
 }
 
-void ProgressHandler::setProgress(const double& newProgress)
+bool ProgressHandler::isActive() const noexcept
 {
-    if (processProgress == newProgress)
+    return m_active;
+}
+
+const QString& ProgressHandler::processMessage() const noexcept
+{
+    return m_processMessage;
+}
+
+void ProgressHandler::addProgressValue(double value)
+{
+    setProgress(m_progress + value);
+}
+
+void ProgressHandler::setProgress(double newProgress)
+{
+    const double clamped = std::clamp(newProgress, 0.0, 1.0);
+    if (qFuzzyCompare(m_progress, clamped))
         return;
 
-    // заключает значение newProgress в [0, 1]
-    processProgress = std::max(std::min(newProgress, 1.0), 0.0);
-
-    emit progressChanged(processProgress);
+    m_progress = clamped;
+    emit progressChanged(m_progress);
 }
 
-double ProgressHandler::getProgress() const
+void ProgressHandler::setActive(bool active)
 {
-    return processProgress;
-}
+    if (m_active == active)
+        return;
 
-bool ProgressHandler::isActive() const
-{
-    return active;
-}
-
-void ProgressHandler::setProcessName(const QString& name)
-{
-    currentProcessName = name;
-    emit processChanged(currentProcessName);
+    m_active = active;
+    emit activeChanged(m_active);
 }
 
 void ProgressHandler::setProcessMessage(const QString& message)
 {
-    currentProcessMessage = message;
-    emit this->messageChanged(currentProcessMessage);
+    if (m_processMessage == message)
+        return;
+
+    m_processMessage = message;
+    emit processMessageChanged(m_processMessage);
 }
 
-QString ProgressHandler::getProcessName() const
+void ProgressHandler::reset()
 {
-    return currentProcessName;
-}
-
-QString ProgressHandler::getProcessMessage() const
-{
-    return currentProcessMessage;
-}
-
-void ProgressHandler::setActive(const bool& arg)
-{
-    active = arg;
-    emit this->activeChanged(active);
+    setProgress(0.0);
+    setActive(false);
+    setProcessMessage(QStringLiteral("None"));
 }

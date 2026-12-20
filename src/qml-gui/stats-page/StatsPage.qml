@@ -29,11 +29,11 @@ SplitView {
     }
 
     Rectangle {
+        bottomLeftRadius: 10
+        topLeftRadius: 10
+        color: "transparent"
         SplitView.minimumWidth: parent.width / 10
         SplitView.preferredWidth: parent.width / 4
-        bottomLeftRadius: 10
-        color: "transparent"
-        topLeftRadius: 10
 
         SplitView {
             anchors.fill: parent

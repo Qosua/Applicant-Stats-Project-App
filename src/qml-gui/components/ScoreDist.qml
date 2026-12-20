@@ -20,7 +20,7 @@ Rectangle {
     border.color: Colors.borderColor
     border.width: 1
     color: Colors.cardColor
-    radius: 12
+    radius: 8
 
     ColumnLayout {
         anchors.fill: parent

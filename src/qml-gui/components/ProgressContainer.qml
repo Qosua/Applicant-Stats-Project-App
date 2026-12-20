@@ -12,7 +12,7 @@ Item {
 
     // Настройки внешнего вида и поведения
     property color textColor: "#9CA3AF"
-    property color trackColor: "#2A2A2A"
+    property color trackColor: "#222222"
     property color fillColor: "#3B82F6"
     property color shimmerColor: Qt.rgba(1, 1, 1, 0.35)
     property int fontSize: 11
@@ -64,7 +64,7 @@ Item {
             elide: Text.ElideRight
             color: root.textColor
             font.pointSize: root.fontSize
-            text: root.processName
+            text: root.processMessage
             visible: text !== ""
         }
 
@@ -134,14 +134,5 @@ Item {
             }
         }
 
-        Text {
-            Layout.alignment: Qt.AlignVCenter
-            Layout.maximumWidth: root.barWidth * 1.2
-            elide: Text.ElideRight
-            color: root.textColor
-            font.pointSize: root.fontSize
-            text: root.processMessage
-            visible: text !== ""
-        }
     }
 }

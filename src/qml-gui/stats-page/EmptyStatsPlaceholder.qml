@@ -81,7 +81,7 @@ Rectangle {
             border.color: Colors.borderColor
             border.width: 1
             color: Colors.cardColor
-            radius: 22
+            radius: 10
 
             Item {
                 anchors.centerIn: parent

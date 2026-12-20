@@ -20,20 +20,24 @@ Rectangle {
     radius: 10
     width: 190
 
-    component MenuItem : AbstractButton {
+    component MenuItem : Button {
         id: itemRoot
 
         property string iconSource: ""
         property bool isActive: false
+        property string subtitle: ""
         property string toolTipText: ""
 
         Layout.fillWidth: true
-        Layout.preferredHeight: 46
+        flat: true
         hoverEnabled: true
+        implicitHeight: subtitle !== "" ? 56 : 44
 
         background: Rectangle {
-            color: (itemRoot.isActive || itemRoot.hovered) ? Colors.surfaceHoverColor : "transparent"
-            radius: 8
+            border.color: itemRoot.isActive ? Colors.accentColor : "transparent"
+            border.width: 1
+            color: itemRoot.isActive ? Colors.surfaceSelectedColor : itemRoot.hovered ? Colors.surfaceHoverColor : "transparent"
+            radius: 6
 
             Behavior on color {
                 ColorAnimation {
@@ -41,26 +45,35 @@ Rectangle {
                 }
             }
 
+            // Акцентная полоска слева у выбранного пункта
             Rectangle {
                 anchors.left: parent.left
+                anchors.leftMargin: 6
                 anchors.verticalCenter: parent.verticalCenter
                 color: Colors.accentColor
-                height: parent.height * 0.6
+                height: itemRoot.isActive ? parent.height - 20 : 0
                 radius: 2
-                visible: itemRoot.isActive
                 width: 3
+
+                Behavior on height {
+                    NumberAnimation {
+                        duration: 120
+                        easing.type: Easing.OutQuad
+                    }
+                }
             }
         }
 
         contentItem: RowLayout {
             anchors.fill: parent
-            anchors.leftMargin: 14
-            anchors.rightMargin: 14
-            spacing: 14
+            anchors.leftMargin: 18
+            anchors.rightMargin: 10
+            spacing: 12
 
             Item {
                 Layout.preferredHeight: 22
                 Layout.preferredWidth: 22
+                visible: itemRoot.iconSource !== ""
 
                 Image {
                     id: rawIcon
@@ -73,19 +86,32 @@ Rectangle {
 
                 ColorOverlay {
                     anchors.fill: rawIcon
-                    source: rawIcon
                     color: Colors.iconAltColor
+                    source: rawIcon
                 }
             }
 
-            Text {
+            Column {
                 Layout.fillWidth: true
-                color: Colors.textPrimaryColor
-                elide: Text.ElideRight
-                font.pixelSize: 16
-                font.weight: Font.Normal
-                text: itemRoot.text
-                verticalAlignment: Text.AlignVCenter
+                spacing: 2
+
+                Text {
+                    color: Colors.textPrimaryColor
+                    elide: Text.ElideRight
+                    font.pixelSize: 15
+                    font.weight: itemRoot.isActive ? Font.DemiBold : Font.Normal
+                    text: itemRoot.text
+                    width: parent.width
+                }
+
+                Text {
+                    color: itemRoot.isActive ? Colors.textSecondaryColor : Colors.textMutedColor
+                    elide: Text.ElideRight
+                    font.pixelSize: 12
+                    text: itemRoot.subtitle
+                    visible: text !== ""
+                    width: parent.width
+                }
             }
         }
 

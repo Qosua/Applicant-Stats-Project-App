@@ -36,6 +36,16 @@ const QString& ContextManager::currentTablePath() const noexcept
     return m_currentTablePath;
 }
 
+const QString& ContextManager::droppedTablePath() const noexcept
+{
+    return m_droppedTablePath;
+}
+
+const QString& ContextManager::droppedTableName() const noexcept
+{
+    return m_droppedTableName;
+}
+
 const QString& ContextManager::currentTablePresetName() const noexcept
 {
     return m_currentTablePresetName;
@@ -92,6 +102,22 @@ void ContextManager::setCurrentTablePath(const QString& path)
         return;
     m_currentTablePath = path;
     emit currentTablePathChanged(m_currentTablePath);
+}
+
+void ContextManager::setDroppedTablePath(const QString& path)
+{
+    if (m_droppedTablePath == path)
+        return;
+    m_droppedTablePath = path;
+    emit droppedTablePathChanged(m_droppedTablePath);
+}
+
+void ContextManager::setDroppedTableName(const QString& name)
+{
+    if (m_droppedTableName == name)
+        return;
+    m_droppedTableName = name;
+    emit droppedTableNameChanged(m_droppedTableName);
 }
 
 void ContextManager::setCurrentTablePresetName(const QString& name)

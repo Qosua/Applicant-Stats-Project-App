@@ -38,51 +38,22 @@ Rectangle {
             Layout.fillWidth: true
         }
 
-        Rectangle {
+        ProgressContainer {
+            Layout.alignment: Qt.AlignCenter
             Layout.preferredHeight: parent.height
-            Layout.preferredWidth: parent.width / 4.6
-            color: "transparent"
 
-            RowLayout {
-                anchors.fill: parent
-                spacing: 15
+            barWidth: mainWindow.width * 0.4
 
-                Text {
-                    Layout.alignment: Qt.AlignVCenter
-                    color: Colors.textMutedColor
-                    font.pointSize: 11
-                    text: progressHandler.processName
-                    visible: progressHandler.active
-                }
+            active: progressHandler.active
+            progress: progressHandler.progress
+            processName: progressHandler.processName
+            processMessage: progressHandler.processMessage
 
-                Rectangle {
-                    visible: progressHandler.active
-                    Layout.alignment: Qt.AlignVCenter
-                    Layout.fillWidth: true
-                    Layout.preferredHeight: parent.height / 3.8
-                    color: Colors.surfaceColor
-                    radius: parent.height / 2
-
-                    Rectangle {
-                        anchors.bottom: parent.bottom
-                        anchors.left: parent.left
-                        anchors.top: parent.top
-                        color: Colors.accentColor
-                        height: parent.height
-                        radius: parent.height
-                        width: parent.width * progressHandler.progress
-                    }
-                }
-
-                Text {
-                    Layout.alignment: Qt.AlignVCenter
-                    color: Colors.textMutedColor
-                    font.pointSize: 11
-                    text: progressHandler.processMessage
-                    visible: progressHandler.active
-                }
-            }
+            textColor: Colors.textMutedColor
+            trackColor: Colors.surfaceColor
+            fillColor: Colors.accentColor
         }
+
 
         Item {
             Layout.fillWidth: true
@@ -90,6 +61,7 @@ Rectangle {
 
         Text {
             Layout.preferredWidth: parent.width / 5
+            Layout.alignment: Qt.AlignRight
             color: Colors.textSecondaryColor
             font.pointSize: 11
             horizontalAlignment: Text.AlignRight

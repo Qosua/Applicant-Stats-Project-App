@@ -2,7 +2,9 @@ import QtQuick
 import QtQuick.Layouts
 import QtGraphs
 import QtQuick.Controls
+import QtQuick.Effects
 import ApplicantStatsProjectModule
+import Qt5Compat.GraphicalEffects
 
 Rectangle {
     id: pagesMenu
@@ -15,58 +17,163 @@ Rectangle {
     border.color: Colors.borderColor
     border.width: 1
     color: Colors.panelColor
-    radius: 12
-    width: 48
+    radius: 10
+    width: 190
 
-    ColumnLayout {
-        property int innerPadding: 6
+    component MenuItem : Button {
+        id: itemRoot
 
-        anchors.bottomMargin: innerPadding
-        anchors.fill: parent
-        anchors.topMargin: innerPadding
-        spacing: 8
+        property string iconSource: ""
+        property bool isActive: false
+        property string subtitle: ""
+        property string toolTipText: ""
 
-        PageButton {
-            Layout.alignment: Qt.AlignHCenter
-            Layout.preferredHeight: parent.width - (parent.innerPadding * 2)
-            Layout.preferredWidth: parent.width - (parent.innerPadding * 2)
-            btnIconSource: "qrc:/resources/icons/stats.png"
-            btnToolTipName: " Статистика "
-            isBtnChecked: (window.currentPageIndex === 0)
+        Layout.fillWidth: true
+        flat: true
+        hoverEnabled: true
+        implicitHeight: subtitle !== "" ? 56 : 44
 
-            onClicked: {
-                window.currentPageIndex = 0;
+        background: Rectangle {
+            border.color: itemRoot.isActive ? Colors.accentColor : "transparent"
+            border.width: 1
+            color: itemRoot.isActive ? Colors.surfaceSelectedColor : itemRoot.hovered ? Colors.surfaceHoverColor : "transparent"
+            radius: 6
+
+            Behavior on color {
+                ColorAnimation {
+                    duration: 100
+                }
+            }
+
+            // Акцентная полоска слева у выбранного пункта
+            Rectangle {
+                anchors.left: parent.left
+                anchors.leftMargin: 6
+                anchors.verticalCenter: parent.verticalCenter
+                color: Colors.accentColor
+                height: itemRoot.isActive ? parent.height - 20 : 0
+                radius: 2
+                width: 3
+
+                Behavior on height {
+                    NumberAnimation {
+                        duration: 120
+                        easing.type: Easing.OutQuad
+                    }
+                }
             }
         }
 
-        PageButton {
-            Layout.alignment: Qt.AlignHCenter
-            Layout.preferredHeight: parent.width - (parent.innerPadding * 2)
-            Layout.preferredWidth: parent.width - (parent.innerPadding * 2)
-            btnIconSource: "qrc:/resources/icons/menu-burger.png"
-            btnToolTipName: " Найстройка шаблонов правил приёма "
-            isBtnChecked: (window.currentPageIndex === 1)
+        contentItem: RowLayout {
+            anchors.fill: parent
+            anchors.leftMargin: 18
+            anchors.rightMargin: 10
+            spacing: 12
 
-            onClicked: {
-                window.currentPageIndex = 1;
+            Item {
+                Layout.preferredHeight: 22
+                Layout.preferredWidth: 22
+                visible: itemRoot.iconSource !== ""
+
+                Image {
+                    id: rawIcon
+                    anchors.fill: parent
+                    fillMode: Image.PreserveAspectFit
+                    source: itemRoot.iconSource
+                    sourceSize: Qt.size(22, 22)
+                    visible: false // Скрываем оригинал
+                }
+
+                ColorOverlay {
+                    anchors.fill: rawIcon
+                    color: Colors.iconAltColor
+                    source: rawIcon
+                }
             }
+
+            Column {
+                Layout.fillWidth: true
+                spacing: 2
+
+                Text {
+                    color: Colors.textPrimaryColor
+                    elide: Text.ElideRight
+                    font.pixelSize: 15
+                    font.weight: itemRoot.isActive ? Font.DemiBold : Font.Normal
+                    text: itemRoot.text
+                    width: parent.width
+                }
+
+                Text {
+                    color: itemRoot.isActive ? Colors.textSecondaryColor : Colors.textMutedColor
+                    elide: Text.ElideRight
+                    font.pixelSize: 12
+                    text: itemRoot.subtitle
+                    visible: text !== ""
+                    width: parent.width
+                }
+            }
+        }
+
+        HoverHandler {
+            id: hoverHandler
+            cursorShape: Qt.PointingHandCursor
+        }
+
+        ToolTip {
+            delay: 400
+            visible: hoverHandler.hovered && itemRoot.toolTipText !== ""
+            x: parent.width + 8
+            y: (parent.height - height) / 2
+
+            background: Rectangle {
+                border.color: Colors.borderColor
+                color: Colors.cardColor
+                radius: 5
+            }
+            contentItem: Text {
+                color: Colors.textPrimaryColor
+                font.pixelSize: 14
+                text: itemRoot.toolTipText
+            }
+        }
+    }
+
+    ColumnLayout {
+        anchors.fill: parent
+        anchors.margins: 10
+        spacing: 6
+
+        MenuItem {
+            iconSource: "qrc:/resources/icons/stats.png"
+            isActive: window.currentPageIndex === 0
+            text: "Статистика"
+            onClicked: window.currentPageIndex = 0
+        }
+
+        MenuItem {
+            iconSource: "qrc:/resources/icons/menu-burger.png"
+            isActive: window.currentPageIndex === 1
+            text: "Шаблоны"
+            onClicked: window.currentPageIndex = 1
+        }
+
+        MenuItem {
+            iconSource: "qrc:/resources/icons/menu-burger.png"
+            isActive: window.currentPageIndex === 2
+            text: "Отчёты"
+            onClicked: window.currentPageIndex = 2
         }
 
         Item {
             Layout.fillHeight: true
         }
 
-        PageButton {
-            Layout.alignment: Qt.AlignHCenter
-            Layout.preferredHeight: parent.width - (parent.innerPadding * 2)
-            Layout.preferredWidth: parent.width - (parent.innerPadding * 2)
-            btnIconSource: "qrc:/resources/icons/settings.png"
-            btnToolTipName: " Настройки "
-            isBtnChecked: (window.currentPageIndex === 2)
-
-            onClicked: {
-                window.currentPageIndex = 2;
-            }
+        MenuItem {
+            iconSource: "qrc:/resources/icons/settings.png"
+            isActive: window.currentPageIndex === 3
+            text: "Настройки"
+            onClicked: window.currentPageIndex = 3
         }
     }
 }

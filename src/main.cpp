@@ -19,30 +19,31 @@
 #include "windows-controlling/window-manager.h"
 
 /// Метод нужен просто для компактности кода
-/// @param QmlHelper& qmlHelper
-/// @param CacheManager& cacheManager
-/// @param TreeViewModel& treeViewModel
-/// @param StatsPageModel& statsPageModel
-/// @return void
-void connectSignals(QmlHelper* qmlHelper, CacheManager* cacheManager, TreeViewModel* treeViewModel, StatsPageModel* statsPageModel)
+void connectSignals(
+    QmlHelper* qmlHelper,
+    CacheManager* cacheManager,
+    TreeViewModel* treeViewModel,
+    StatsPageModel* statsPageModel,
+    ProgressHandler* progressHandler)
 {
-    // Сигнал поступает из qml с информацией нахождении файла таблицы которую надо обработать в CacheManager
-    // где будет дальше решено что делать с таблицей
+    // Сигнал поступает из qml с информацией о файле таблицы, которую надо обработать в CacheManager
     QObject::connect(qmlHelper, &QmlHelper::sendSignalToProceedTable, cacheManager, &CacheManager::processTable);
 
     // После успешной обработки таблицы отправляется сигнал sendProceededData с результатом обработки.
     // Результат устанавливается в модель древесного представления
     QObject::connect(cacheManager, &CacheManager::sendProceededData, treeViewModel, &TreeViewModel::setFaculties);
 
-    // После успешной обработки таблицы отправляется сигнал sendProceededData с результатом обработки.
     // Результат устанавливается в модель страниц статистики
     QObject::connect(cacheManager, &CacheManager::sendProceededData, statsPageModel, &StatsPageModel::setFaculties);
+
+    // Потокобезопасное обновление состояния прогресс-бара в UI-потоке из фонового потока cacheThread
+    QObject::connect(cacheManager, &CacheManager::progressChanged, progressHandler, &ProgressHandler::setProgress);
+    QObject::connect(cacheManager, &CacheManager::progressAdded, progressHandler, &ProgressHandler::addProgressValue);
+    QObject::connect(cacheManager, &CacheManager::progressMessageChanged, progressHandler, &ProgressHandler::setProcessMessage);
+    QObject::connect(cacheManager, &CacheManager::processActiveChanged, progressHandler, &ProgressHandler::setActive);
 }
 
 /// Метод нужен для первичной инициализации CacheManager в другом потоке
-/// @param QThread& thread объект потока в который передаём CacheManager
-/// @param CacheManager& cacheManager сам CacheManager
-/// @return void
 void moveToThread(QThread* thread, CacheManager* cacheManager)
 {
     cacheManager->moveToThread(thread);
@@ -58,10 +59,8 @@ int main(int argc, char* argv[])
     QApplication app(argc, argv);
 
     //----Системные утилиты------------------------------------------
-    // менеджер путей
     if (!AppPathsManager::init())
         return 1;
-    // менеджер БД
     if (!DataBaseManager::instance().init())
         return 1;
 
@@ -75,25 +74,25 @@ int main(int argc, char* argv[])
     auto* cacheThread = new QThread;
 
     //----Компоненты логики и представления--------------------------
-    auto* qmlHelper = new QmlHelper;                 // коллекция методов для qml (не объеденнёных в одну логическую группу)
-    auto* cacheManager = new CacheManager;           // менеджер кэша и обработки таблиц
-    auto* tablesListModel = new TablesListModel;     // модель списка таблиц для qml
-    auto* proxyModel = new QSortFilterProxyModel;    // таже модель что и выше, но с возможностью сортировки содержимого
-    auto* treeViewModel = new TreeViewModel;         // модель древесного представления иерархии факультетов и направлений для qml
-    auto* statsPageModel = new StatsPageModel;       // модель страниц статистики
-    auto* entryModel = new EntryCommisionsListModel; // модель списка доступных правил приёма (приёмных коммисий)
-    auto* progressHandler = new ProgressHandler;     // контролер состояния прогресс бара
-    auto* themeManager = new ThemeManager;           // мэнэджер визуальной темы
+    auto* qmlHelper = new QmlHelper(&app);
+    auto* cacheManager = new CacheManager;
+    auto* tablesListModel = new TablesListModel(&app);
+    auto* proxyModel = new QSortFilterProxyModel(&app);
+    auto* treeViewModel = new TreeViewModel(&app);
+    auto* statsPageModel = new StatsPageModel(&app);
+    auto* entryModel = new EntryCommisionsListModel(&app);
+    auto* progressHandler = new ProgressHandler(&app);
+    auto* themeManager = new ThemeManager(&app);
 
     qmlHelper->setAppVersion("26.01");
 
-    connectSignals(qmlHelper, cacheManager, treeViewModel, statsPageModel);
+    connectSignals(qmlHelper, cacheManager, treeViewModel, statsPageModel, progressHandler);
     moveToThread(cacheThread, cacheManager);
 
     proxyModel->setSourceModel(tablesListModel);
     proxyModel->setSortRole(TablesListModel::TablesListRoles::tableNameRole);
 
-    //----передача объектов для qml в его контекст (можно воспринимать как глобальную область видимости)
+    //----Передача объектов для qml в его контекст-------------------
     WindowManager::init();
     WindowManager::instance().addObjectToQmlContext("sortFilterProxyModel", proxyModel);
     WindowManager::instance().addObjectToQmlContext("tablesListModel", tablesListModel);
@@ -105,6 +104,8 @@ int main(int argc, char* argv[])
     WindowManager::instance().addObjectToQmlContext("applicantsListModel", statsPageModel->getApplicantsListModel().get());
     WindowManager::instance().addObjectToQmlContext("Colors", themeManager);
     WindowManager::loadMainWindow();
+
+    qDebug() << "Main thread:" << QApplication::instance()->thread() << "Cache thread:" << QThread::currentThread();
 
     int ret = QApplication::exec();
 

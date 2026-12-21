@@ -54,6 +54,10 @@ Window {
             color: "#232b40" //заглушка пока без изменения
         }
 
+        Rectangle {
+            color: "#5e2189" //заглушка пока без изменения
+        }
+
         SettingsPage {
             id: settingsPage
 

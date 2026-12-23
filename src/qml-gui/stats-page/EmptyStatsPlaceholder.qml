@@ -13,7 +13,7 @@ Rectangle {
 
     Rectangle {
         anchors.centerIn: parent
-        border.color: Colors.accentLightColor
+        border.color: ThemeManager.accentLightColor
         border.width: 1
         color: "transparent"
         height: 340
@@ -42,7 +42,7 @@ Rectangle {
 
     Rectangle {
         anchors.centerIn: parent
-        border.color: Colors.accentLightColor
+        border.color: ThemeManager.accentLightColor
         border.width: 1
         color: "transparent"
         height: 230
@@ -78,9 +78,9 @@ Rectangle {
             Layout.bottomMargin: 10
             Layout.preferredHeight: 100
             Layout.preferredWidth: 100
-            border.color: Colors.borderColor
+            border.color: ThemeManager.borderColor
             border.width: 1
-            color: Colors.cardColor
+            color: ThemeManager.cardColor
             radius: 10
 
             Item {
@@ -128,7 +128,7 @@ Rectangle {
 
         Text {
             Layout.alignment: Qt.AlignHCenter
-            color: Colors.textPrimaryColor
+            color: ThemeManager.textPrimaryColor
             font.pixelSize: 22
             font.weight: Font.Medium
             text: "Выберите таблицу и направление/факультет"
@@ -136,7 +136,7 @@ Rectangle {
 
         Text {
             Layout.alignment: Qt.AlignHCenter
-            color: Colors.textFaintColor
+            color: ThemeManager.textFaintColor
             font.pixelSize: 19
             text: "для начала работы со статистикой"
         }
@@ -157,7 +157,7 @@ Rectangle {
                 }
 
                 GradientStop {
-                    color: Colors.accentColor
+                    color: ThemeManager.accentColor
                     position: 0.5
                 }
 
@@ -171,7 +171,7 @@ Rectangle {
         Text {
             Layout.alignment: Qt.AlignHCenter
             Layout.topMargin: 4
-            color: Colors.textFaintColor
+            color: ThemeManager.textFaintColor
             font.pixelSize: 16
             text: "Список доступных таблиц - слева"
         }

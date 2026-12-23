@@ -39,7 +39,7 @@ Item {
 
             //page header
             Label {
-                color: Colors.textPrimaryColor
+                color: ThemeManager.textPrimaryColor
                 font.pixelSize: 24
                 font.weight: Font.Medium
                 text: stats ? stats.name : "STATS ARE NULL"
@@ -49,7 +49,7 @@ Item {
                 spacing: 4
 
                 Label {
-                    color: Colors.textSecondaryColor
+                    color: ThemeManager.textSecondaryColor
                     font.pixelSize: 16
                     font.weight: Font.Medium
                     text: "Факультет:"
@@ -57,7 +57,7 @@ Item {
 
                 Label {
                     Layout.fillWidth: true
-                    color: Colors.textPrimaryColor
+                    color: ThemeManager.textPrimaryColor
                     elide: Text.ElideRight
                     font.pixelSize: 16
                     font.weight: Font.Medium
@@ -70,14 +70,14 @@ Item {
                 spacing: 12
 
                 Label {
-                    color: Colors.textSecondaryColor
+                    color: ThemeManager.textSecondaryColor
                     font.pixelSize: 15
                     font.weight: Font.Medium
                     text: "Вид обучения:"
                 }
 
                 Label {
-                    color: Colors.textSuccessMutedColor
+                    color: ThemeManager.textSuccessMutedColor
                     font.pixelSize: 15
                     font.weight: Font.Medium
                     text: (stats ? stats.studyType : "ОШИБКА ВИДА ОБУЧЕНИЯ (QML)")
@@ -87,14 +87,14 @@ Item {
                 }
 
                 Label {
-                    color: Colors.textSecondaryColor
+                    color: ThemeManager.textSecondaryColor
                     font.pixelSize: 15
                     font.weight: Font.Medium
                     text: "Форма обучения:"
                 }
 
                 Label {
-                    color: Colors.textInfoMutedColor
+                    color: ThemeManager.textInfoMutedColor
                     font.pixelSize: 15
                     font.weight: Font.Medium
                     text: (stats ? stats.studyForm : "ОШИБКА ФОРМЫ ОБУЧЕНИЯ (QML)")
@@ -104,14 +104,14 @@ Item {
                 }
 
                 Label {
-                    color: Colors.textSecondaryColor
+                    color: ThemeManager.textSecondaryColor
                     font.pixelSize: 15
                     font.weight: Font.Medium
                     text: "Код направления:"
                 }
 
                 Label {
-                    color: Colors.textPurpleColor
+                    color: ThemeManager.textPurpleColor
                     font.pixelSize: 15
                     font.weight: Font.Medium
                     text: (stats ? stats.code : "ОШИБКА КОДА НАПРАВЛЕНИЯ (QML)")
@@ -121,7 +121,7 @@ Item {
             //page header divider
             Rectangle {
                 Layout.fillWidth: true
-                color: Colors.dividerColor
+                color: ThemeManager.dividerColor
                 height: 1
             }
 
@@ -133,7 +133,7 @@ Item {
                 spacing: 4
 
                 handle: Rectangle {
-                    color: SplitHandle.hovered ? Colors.accentColor : "transparent"
+                    color: SplitHandle.hovered ? ThemeManager.accentColor : "transparent"
                     implicitWidth: 6
 
                     Behavior on color {
@@ -176,7 +176,7 @@ Item {
                         width: parent.width
 
                         Label {
-                            color: Colors.textFaintColor
+                            color: ThemeManager.textFaintColor
                             font.family: "Consolas"
                             font.pixelSize: 15
                             text: "#"
@@ -188,7 +188,7 @@ Item {
                             width: 77
 
                             Label {
-                                color: Colors.textInfoDimColor
+                                color: ThemeManager.textInfoDimColor
                                 font.family: "Consolas"
                                 font.pixelSize: 15
                                 text: "ID"
@@ -206,7 +206,7 @@ Item {
                             width: 77
 
                             Label {
-                                color: Colors.textSuccessDimColor
+                                color: ThemeManager.textSuccessDimColor
                                 font.family: "Consolas"
                                 font.pixelSize: 15
                                 text: "Баллы"
@@ -224,7 +224,7 @@ Item {
                             width: 140
 
                             Label {
-                                color: Colors.textFaintColor
+                                color: ThemeManager.textFaintColor
                                 font.family: "Consolas"
                                 font.pixelSize: 15
                                 text: "Телефон"
@@ -241,7 +241,7 @@ Item {
                             spacing: 2
 
                             Label {
-                                color: Colors.textMutedColor
+                                color: ThemeManager.textMutedColor
                                 font.family: "Consolas"
                                 font.pixelSize: 15
                                 text: "ФИО"
@@ -260,7 +260,7 @@ Item {
                         id: headerDivider
 
                         anchors.top: listHeader.bottom
-                        color: Colors.borderColor
+                        color: ThemeManager.borderColor
                         height: 1
                         width: parent.width
                     }
@@ -288,7 +288,7 @@ Item {
                             required property string applicantScore
                             required property int index
 
-                            color: hoverHandler.hovered ? Colors.surfaceHoverColor : Colors.surfaceColor
+                            color: hoverHandler.hovered ? ThemeManager.surfaceHoverColor : ThemeManager.surfaceColor
                             height: 24
                             radius: 4
                             width: ListView.view.width
@@ -312,7 +312,7 @@ Item {
 
                                 Label {
                                     Layout.preferredWidth: 25
-                                    color: Colors.textFaintColor
+                                    color: ThemeManager.textFaintColor
                                     font.family: "Consolas"
                                     font.pixelSize: 12
                                     horizontalAlignment: Text.AlignLeft
@@ -321,7 +321,7 @@ Item {
 
                                 Label {
                                     Layout.preferredWidth: 77
-                                    color: Colors.textInfoColor
+                                    color: ThemeManager.textInfoColor
                                     font.family: "Consolas"
                                     font.pixelSize: 12
                                     text: (applicantsList.isIDHidden ? "..." : applicantDelegate.applicantId)
@@ -329,7 +329,7 @@ Item {
 
                                 Label {
                                     Layout.preferredWidth: 77
-                                    color: Colors.textSuccessColor
+                                    color: ThemeManager.textSuccessColor
                                     elide: Text.ElideRight
                                     font.family: "Consolas"
                                     font.pixelSize: 12
@@ -338,7 +338,7 @@ Item {
 
                                 Label {
                                     Layout.preferredWidth: 140
-                                    color: Colors.textMutedColor
+                                    color: ThemeManager.textMutedColor
                                     font.family: "Consolas"
                                     font.pixelSize: 12
                                     text: (applicantsList.isPhoneHidden ? "..." : applicantDelegate.applicantPhone)
@@ -347,7 +347,7 @@ Item {
                                 Label {
                                     Layout.fillWidth: true
                                     Layout.preferredWidth: 1
-                                    color: Colors.textPrimaryColor
+                                    color: ThemeManager.textPrimaryColor
                                     elide: Text.ElideRight
                                     font.family: "Consolas"
                                     font.pixelSize: 12
@@ -383,7 +383,7 @@ Item {
                 id: divider2
 
                 Layout.fillWidth: true
-                color: Colors.dividerColor
+                color: ThemeManager.dividerColor
                 height: 1
             }
 
@@ -396,9 +396,9 @@ Item {
                 Rectangle {
                     Layout.fillWidth: true
                     Layout.preferredHeight: 78
-                    border.color: Colors.borderColor
+                    border.color: ThemeManager.borderColor
                     border.width: 1
-                    color: Colors.cardColor
+                    color: ThemeManager.cardColor
                     radius: 8
 
                     ColumnLayout {
@@ -411,21 +411,21 @@ Item {
 
                             Label {
                                 Layout.fillWidth: true
-                                color: Colors.textSecondaryColor
+                                color: ThemeManager.textSecondaryColor
                                 font.pixelSize: 11
                                 font.weight: Font.DemiBold
                                 text: "ЗАЧИСЛЕНО"
                             }
 
                             Label {
-                                color: Colors.textPrimaryColor
+                                color: ThemeManager.textPrimaryColor
                                 font.pixelSize: 18
                                 font.weight: Font.DemiBold
                                 text: (stats ? stats.size : 0) + " / " + (stats ? stats.capacity : 0)
                             }
 
                             Label {
-                                color: Colors.successColor
+                                color: ThemeManager.successColor
                                 font.pixelSize: 18
                                 font.weight: Font.Medium
                                 text: stats && stats.capacity > 0 ? Math.round((stats.size / stats.capacity) * 100) + "%" : "0%"
@@ -435,7 +435,7 @@ Item {
                         Rectangle {
                             Layout.fillWidth: true
                             Layout.preferredHeight: 6
-                            color: Colors.surfaceColor
+                            color: ThemeManager.surfaceColor
                             radius: 3
 
                             Rectangle {
@@ -447,12 +447,12 @@ Item {
                                     orientation: Gradient.Horizontal
 
                                     GradientStop {
-                                        color: Colors.progressGradientStart
+                                        color: ThemeManager.progressGradientStart
                                         position: 0.0
                                     }
 
                                     GradientStop {
-                                        color: Colors.progressGradientEnd
+                                        color: ThemeManager.progressGradientEnd
                                         position: 1.0
                                     }
                                 }
@@ -473,31 +473,31 @@ Item {
                     spacing: 10
 
                     StatCard {
-                        accentColor: Colors.statisticsPassingColor
+                        accentColor: ThemeManager.statisticsPassingColor
                         label: "ПРОХОДНОЙ"
                         value: stats && stats.size === stats.capacity ? stats.minScore : "-"
                     }
 
                     StatCard {
-                        accentColor: Colors.statisticsMaximumColor
+                        accentColor: ThemeManager.statisticsMaximumColor
                         label: "МАКСИМУМ"
                         value: stats && stats.maxScore !== undefined ? stats.maxScore : "-"
                     }
 
                     StatCard {
-                        accentColor: Colors.statisticsMinimumColor
+                        accentColor: ThemeManager.statisticsMinimumColor
                         label: "МИНИМУМ"
                         value: stats && stats.minScore !== undefined ? stats.minScore : "-"
                     }
 
                     StatCard {
-                        accentColor: Colors.statisticsAverageColor
+                        accentColor: ThemeManager.statisticsAverageColor
                         label: "СРЕДНИЙ"
                         value: stats && stats.meanScore !== undefined ? stats.meanScore.toFixed(1) : "-"
                     }
 
                     StatCard {
-                        accentColor: Colors.statisticsMedianColor
+                        accentColor: ThemeManager.statisticsMedianColor
                         label: "МЕДИАНА"
                         value: stats && stats.midScore !== undefined ? stats.midScore.toFixed(1) : "-"
                     }
@@ -522,7 +522,7 @@ Item {
             Text {
                 id: innerText
 
-                color: Colors.textFaintColor
+                color: ThemeManager.textFaintColor
                 font.family: "Lato"
                 font.pixelSize: 17
                 text: checkBox.isToggled ? "\uf046" : "\uf096"
@@ -532,7 +532,7 @@ Item {
             // Checkbox text
             Text {
                 anchors.verticalCenter: innerText.verticalCenter
-                color: Colors.textMutedColor
+                color: ThemeManager.textMutedColor
                 font.family: "Lato"
                 font.pixelSize: 13
                 text: isToggled ? "Скрыто" : "Скрыть"
@@ -550,15 +550,15 @@ Item {
 
     //panel component
     component StatCard: Rectangle {
-        property color accentColor: Colors.textMutedColor
+        property color accentColor: ThemeManager.textMutedColor
         property string label: ""
         property var value: "—"
 
         Layout.fillWidth: true
         Layout.preferredHeight: 78
-        border.color: Colors.borderColor
+        border.color: ThemeManager.borderColor
         border.width: 1
-        color: Colors.cardColor
+        color: ThemeManager.cardColor
         radius: 8
 
         // Цветной акцент слева
@@ -580,7 +580,7 @@ Item {
             spacing: 4
 
             Label {
-                color: Colors.textSecondaryColor
+                color: ThemeManager.textSecondaryColor
                 font.pixelSize: 11
                 font.weight: Font.DemiBold
                 text: label

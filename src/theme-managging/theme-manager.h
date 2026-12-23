@@ -6,15 +6,18 @@
 #include <QString>
 #include <QVariantList>
 #include <QVariantMap>
+#include <QtQml/qqmlregistration.h>
 
 class ThemeManager : public QObject
 {
     Q_OBJECT
+    QML_ELEMENT
+    QML_SINGLETON
 
 public:
     enum class Theme { Dark, Light, ClionLight };
-
     Q_ENUM(Theme)
+
     Q_PROPERTY(Theme currentTheme READ currentTheme WRITE setCurrentTheme NOTIFY themeChanged)
 
 #ifndef APP_COLOR
@@ -98,7 +101,7 @@ public: \
 public:
     explicit ThemeManager(QObject* parent = nullptr);
 
-    Theme currentTheme() const;
+    [[nodiscard]] Theme currentTheme() const;
     Q_INVOKABLE void setCurrentTheme(Theme theme);
 
 private:

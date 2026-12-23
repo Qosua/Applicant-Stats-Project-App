@@ -13,9 +13,9 @@ ComboBox {
     valueRole: "entryCommisionNameYearIsBachelor"
 
     background: Rectangle {
-        border.color: (comboBox.popup.visible || comboBox.hovered) ? Colors.accentColor : Colors.borderColor
+        border.color: (comboBox.popup.visible || comboBox.hovered) ? ThemeManager.accentColor : ThemeManager.borderColor
         border.width: 1
-        color: comboBox.hovered ? Colors.surfaceHoverColor : Colors.surfaceColor
+        color: comboBox.hovered ? ThemeManager.surfaceHoverColor : ThemeManager.surfaceColor
         radius: 8
 
         Behavior on color {
@@ -25,7 +25,7 @@ ComboBox {
         }
     }
     contentItem: Text {
-        color: Colors.textSecondaryColor
+        color: ThemeManager.textSecondaryColor
         elide: Text.ElideRight
         font.pixelSize: 14
         leftPadding: 8
@@ -38,7 +38,7 @@ ComboBox {
         width: comboBox.width
 
         background: Rectangle {
-            color: highlighted ? Colors.surfaceSelectedColor : hovered ? Colors.surfaceHoverColor : Colors.panelColor
+            color: highlighted ? ThemeManager.surfaceSelectedColor : hovered ? ThemeManager.surfaceHoverColor : ThemeManager.panelColor
 
             Behavior on color {
                 ColorAnimation {
@@ -47,7 +47,7 @@ ComboBox {
             }
         }
         contentItem: Text {
-            color: Colors.textSecondaryColor
+            color: ThemeManager.textSecondaryColor
             elide: Text.ElideRight
             font.pixelSize: 14
             leftPadding: 12
@@ -60,7 +60,7 @@ ComboBox {
         }
     }
     indicator: Text {
-        color: Colors.accentMutedColor
+        color: ThemeManager.accentMutedColor
         font.pixelSize: 12
         text: comboBox.popup.visible ? "⯅" : "⯆"
         x: comboBox.width - width - 10
@@ -73,9 +73,9 @@ ComboBox {
         y: comboBox.height + 4
 
         background: Rectangle {
-            border.color: Colors.borderColor
+            border.color: ThemeManager.borderColor
             border.width: 1
-            color: Colors.panelColor
+            color: ThemeManager.panelColor
             radius: 8
         }
         contentItem: ListView {

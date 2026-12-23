@@ -17,9 +17,9 @@ Rectangle {
         return Math.max(m, 1);
     }
 
-    border.color: Colors.borderColor
+    border.color: ThemeManager.borderColor
     border.width: 1
-    color: Colors.cardColor
+    color: ThemeManager.cardColor
     radius: 8
 
     ColumnLayout {
@@ -30,7 +30,7 @@ Rectangle {
 
         Label {
             Layout.fillWidth: true
-            color: Colors.textPrimaryColor
+            color: ThemeManager.textPrimaryColor
             elide: Text.ElideRight
             font.pixelSize: 16
             horizontalAlignment: Qt.AlignHCenter
@@ -52,7 +52,7 @@ Rectangle {
 
                     return cats;
                 }
-                titleColor: Colors.textSecondaryColor
+                titleColor: ThemeManager.textSecondaryColor
                 titleFont.pixelSize: 14
                 titleText: "Диапозоны баллов"
                 titleVisible: true
@@ -63,7 +63,7 @@ Rectangle {
                 min: 0
                 subTickCount: 1
                 tickInterval: 1
-                titleColor: Colors.textSecondaryColor
+                titleColor: ThemeManager.textSecondaryColor
                 titleFont.pixelSize: 14
                 titleText: "Количество абитуриентов"
                 titleVisible: true
@@ -74,16 +74,16 @@ Rectangle {
                 axisY.mainColor: "transparent"
                 axisY.subColor: "transparent"
                 backgroundColor: "transparent"
-                borderColors: [Colors.successColor]
+                borderColors: [ThemeManager.successColor]
                 colorScheme: GraphsTheme.ColorScheme.Dark
-                grid.mainColor: Colors.chartGridMainColor
+                grid.mainColor: ThemeManager.chartGridMainColor
                 grid.mainWidth: 1
-                grid.subColor: Colors.chartGridSubColor
+                grid.subColor: ThemeManager.chartGridSubColor
                 grid.subWidth: 1
                 labelFont.pixelSize: 13
-                labelTextColor: Colors.textSecondaryColor
-                plotAreaBackgroundColor: Colors.chartPlotColor
-                seriesColors: [Colors.successColor]
+                labelTextColor: ThemeManager.textSecondaryColor
+                plotAreaBackgroundColor: ThemeManager.chartPlotColor
+                seriesColors: [ThemeManager.successColor]
             }
 
             BarSeries {

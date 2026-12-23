@@ -9,9 +9,9 @@ Button {
     id: root
 
     property color btnBackgroundColor: "transparent"
-    property color btnChoseBackgroundColor: Colors.accentColor
-    property color btnHoverBackgroundColor: Colors.surfaceHoverColor
-    property color btnIconColor: Colors.iconAltColor
+    property color btnChoseBackgroundColor: ThemeManager.accentColor
+    property color btnHoverBackgroundColor: ThemeManager.surfaceHoverColor
+    property color btnIconColor: ThemeManager.iconAltColor
     property string btnIconSource: ""
     property int btnToolTipDelay: 1
     property string btnToolTipName: ""
@@ -69,8 +69,8 @@ Button {
         background: Rectangle {
             id: rect
 
-            border.color: Colors.borderColor
-            color: Colors.cardColor
+            border.color: ThemeManager.borderColor
+            color: ThemeManager.cardColor
             radius: 5
 
             Behavior on color {
@@ -80,7 +80,7 @@ Button {
             }
         }
         contentItem: Text {
-            color: Colors.textPrimaryColor
+            color: ThemeManager.textPrimaryColor
             font.pixelSize: 15
             text: btnToolTipName
         }

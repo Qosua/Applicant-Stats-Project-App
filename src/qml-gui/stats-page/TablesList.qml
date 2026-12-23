@@ -53,7 +53,7 @@ Rectangle {
             PageButton {
                 Layout.preferredHeight: parent.height
                 Layout.preferredWidth: parent.height + 7
-                btnIconColor: Colors.iconColor
+                btnIconColor: ThemeManager.iconColor
                 btnIconSource: !tablesList.collapsed ? "qrc:/resources/icons/angle-down.png" : "qrc:/resources/icons/angle-up.png"
                 btnToolTipDelay: 700
                 btnToolTipName: tablesList.collapsed ? " Развернуть " : " Свернуть "
@@ -80,7 +80,7 @@ Rectangle {
             PageButton {
                 Layout.preferredHeight: parent.height
                 Layout.preferredWidth: parent.height + 7
-                btnIconColor: Colors.iconColor
+                btnIconColor: ThemeManager.iconColor
                 btnIconSource: "qrc:/resources/icons/plus.png"
                 btnToolTipDelay: 700
                 btnToolTipName: " Добавить таблицу "
@@ -94,7 +94,7 @@ Rectangle {
             PageButton {
                 Layout.preferredHeight: parent.height
                 Layout.preferredWidth: parent.height + 7
-                btnIconColor: Colors.iconColor
+                btnIconColor: ThemeManager.iconColor
                 btnIconSource: "qrc:/resources/icons/folder.png"
                 btnToolTipDelay: 700
                 btnToolTipName: " Открыть папку хранения таблиц "
@@ -111,7 +111,7 @@ Rectangle {
 
                 Layout.preferredHeight: parent.height
                 Layout.preferredWidth: parent.height + 7
-                btnIconColor: Colors.iconColor
+                btnIconColor: ThemeManager.iconColor
                 btnIconSource: "qrc:/resources/icons/sort-alpha-down.png"
                 btnToolTipDelay: 700
                 btnToolTipName: " Сортировать по имени "
@@ -138,7 +138,7 @@ Rectangle {
         anchors.right: parent.right
         anchors.rightMargin: 1
         anchors.top: buttonsBar.bottom
-        color: Colors.borderColor
+        color: ThemeManager.borderColor
         height: 1
         visible: !tablesList.collapsed
     }
@@ -171,10 +171,10 @@ Rectangle {
 
                 color: {
                     if (selected)
-                        return Colors.surfaceSelectedColor;
+                        return ThemeManager.surfaceSelectedColor;
                     if (delegatHover.hovered)
-                        return Colors.surfaceHoverColor;
-                    return Colors.surfaceLightColor;
+                        return ThemeManager.surfaceHoverColor;
+                    return ThemeManager.surfaceLightColor;
                 }
                 implicitHeight: 60
                 implicitWidth: viewRect.width - 10
@@ -219,7 +219,7 @@ Rectangle {
                     anchors.left: icon.right
                     anchors.margins: 5
                     anchors.top: parent.top
-                    color: Colors.textMutedColor
+                    color: ThemeManager.textMutedColor
                     elide: Text.ElideRight
                     font.pointSize: 11
                     text: "(" + model.tableLastChangeDate + ")"
@@ -232,7 +232,7 @@ Rectangle {
                     anchors.margins: 5
                     anchors.right: updateButton.left
                     anchors.top: parent.top
-                    color: Colors.textPrimaryColor
+                    color: ThemeManager.textPrimaryColor
                     elide: Text.ElideRight
                     font.pointSize: 11
                     text: model.tableName
@@ -263,7 +263,7 @@ Rectangle {
                     anchors.margins: 10
                     anchors.right: parent.right
                     anchors.top: parent.top
-                    btnIconColor: Colors.iconColor
+                    btnIconColor: ThemeManager.iconColor
                     btnIconSource: "qrc:/resources/icons/update-60.png"
                     btnToolTipDelay: 700
                     btnToolTipName: "обновить"
@@ -295,7 +295,7 @@ Rectangle {
                 Layout.alignment: Qt.AlignHCenter
                 Layout.preferredHeight: 38
                 Layout.preferredWidth: 38
-                btnIconColor: Colors.iconColor
+                btnIconColor: ThemeManager.iconColor
                 btnIconSource: "qrc:/resources/icons/plus.png"
                 btnToolTipDelay: 700
                 iconSize: 38
@@ -314,7 +314,7 @@ Rectangle {
 
             Text {
                 Layout.alignment: Qt.AlignHCenter
-                color: tablesList.dropped ? Colors.iconColor : Colors.textFaintColor
+                color: tablesList.dropped ? ThemeManager.iconColor : ThemeManager.textFaintColor
                 font.pointSize: 14
                 horizontalAlignment: Text.AlignHCenter
                 lineHeight: 1.2

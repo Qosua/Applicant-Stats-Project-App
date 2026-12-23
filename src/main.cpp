@@ -96,16 +96,13 @@ int main(int argc, char* argv[])
     WindowManager::init();
     WindowManager::instance().addObjectToQmlContext("sortFilterProxyModel", proxyModel);
     WindowManager::instance().addObjectToQmlContext("tablesListModel", tablesListModel);
+    WindowManager::instance().addObjectToQmlContext("statsPageModel", statsPageModel);
+    WindowManager::instance().addObjectToQmlContext("treeViewModel", treeViewModel);
+    WindowManager::instance().addObjectToQmlContext("entryCommisionsListModel", entryModel);
     WindowManager::instance().addObjectToQmlContext("qmlHelper", qmlHelper);
     WindowManager::instance().addObjectToQmlContext("progressHandler", progressHandler);
-    WindowManager::instance().addObjectToQmlContext("treeViewModel", treeViewModel);
-    WindowManager::instance().addObjectToQmlContext("statsPageModel", statsPageModel);
-    WindowManager::instance().addObjectToQmlContext("entryCommisionsListModel", entryModel);
     WindowManager::instance().addObjectToQmlContext("applicantsListModel", statsPageModel->getApplicantsListModel().get());
-    WindowManager::instance().addObjectToQmlContext("Colors", themeManager);
     WindowManager::loadMainWindow();
-
-    qDebug() << "Main thread:" << QApplication::instance()->thread() << "Cache thread:" << QThread::currentThread();
 
     int ret = QApplication::exec();
 

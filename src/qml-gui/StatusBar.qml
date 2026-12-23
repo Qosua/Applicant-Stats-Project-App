@@ -13,7 +13,7 @@ Rectangle {
     anchors.right: parent.right
     anchors.rightMargin: 15
     anchors.topMargin: 5
-    color: Colors.backgroundColor
+    color: ThemeManager.backgroundColor
     height: 30
 
     RowLayout {
@@ -28,7 +28,7 @@ Rectangle {
             property var arr: qmlHelper.currentTablePath.split("/")
 
             Layout.preferredWidth: parent.width / 5
-            color: Colors.textSecondaryColor
+            color: ThemeManager.textSecondaryColor
             elide: Text.ElideMiddle
             font.pointSize: 11
             text: (arr.length && arr[arr.length - 1] !== "" ? "Таблица: " + arr[arr.length - 1] : "Файл не выбран")
@@ -49,9 +49,9 @@ Rectangle {
             processName: progressHandler.processName
             processMessage: progressHandler.processMessage
 
-            textColor: Colors.textMutedColor
-            trackColor: Colors.surfaceColor
-            fillColor: Colors.accentColor
+            textColor: ThemeManager.textMutedColor
+            trackColor: ThemeManager.surfaceColor
+            fillColor: ThemeManager.accentColor
         }
 
 
@@ -62,7 +62,7 @@ Rectangle {
         Text {
             Layout.preferredWidth: parent.width / 5
             Layout.alignment: Qt.AlignRight
-            color: Colors.textSecondaryColor
+            color: ThemeManager.textSecondaryColor
             font.pointSize: 11
             horizontalAlignment: Text.AlignRight
             text: "Версия: " + qmlHelper.appVersion

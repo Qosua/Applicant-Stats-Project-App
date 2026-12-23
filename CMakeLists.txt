@@ -28,76 +28,79 @@ find_package(Qt6 COMPONENTS
         REQUIRED)
 
 add_executable(ApplicantStatsProject
-
-        src/admission-process/cache-manager.h
-        src/admission-process/magic-hat.h
-
-        src/app-utils/app-paths-manager.h
-        src/app-utils/qml-helper.h
-        src/database/database-manager.h
-        src/app-utils/logger.h
-        src/windows-controlling/progress-handler.h
-
-        src/windows-controlling/window-manager.h
-
-        src/tables-processing/table-parser-bachelor.h
-        src/tables-processing/phone-number.h
-
-        src/applicants-faculty-priority/namespaces.h
-        src/applicants-faculty-priority/faculty-direction.h
-        src/applicants-faculty-priority/applicant.h
-        src/applicants-faculty-priority/priority-info.h
-
-        src/models/tree-view-model.h
-        src/models/tables-list-model.h
-        src/models/stats-page-model.h
-        src/models/applicants-list-model.h
-        src/models/entry-commisions-list-model.h
-        ###########################################################
         src/main.cpp
+        resources.qrc
 
+        # admission-process
+        src/admission-process/cache-manager.h
         src/admission-process/cache-manager.cpp
+        src/admission-process/magic-hat.h
         src/admission-process/magic-hat.cpp
 
+        # app-utils
+        src/app-utils/app-paths-manager.h
         src/app-utils/app-paths-manager.cpp
+        src/app-utils/qml-helper.h
         src/app-utils/qml-helper.cpp
-        src/database/database-manager.cpp
+        src/app-utils/logger.h
         src/app-utils/logger.cpp
-        src/windows-controlling/progress-handler.cpp
 
+        # database
+        src/database/database-manager.h
+        src/database/database-manager.cpp
+
+        # windows-controlling
+        src/windows-controlling/progress-handler.h
+        src/windows-controlling/progress-handler.cpp
+        src/windows-controlling/window-manager.h
         src/windows-controlling/window-manager.cpp
 
+        # tables-processing
+        src/tables-processing/table-parser-bachelor.h
         src/tables-processing/table-parser-bachelor.cpp
+        src/tables-processing/phone-number.h
         src/tables-processing/phone-number.cpp
+        src/tables-processing/table-converter.h
+        src/tables-processing/table-converter.cpp
 
+        # applicants-faculty-priority
+        src/applicants-faculty-priority/namespaces.h
+        src/applicants-faculty-priority/faculty-direction.h
         src/applicants-faculty-priority/faculty-direction.cpp
+        src/applicants-faculty-priority/applicant.h
         src/applicants-faculty-priority/applicant.cpp
+        src/applicants-faculty-priority/priority-info.h
         src/applicants-faculty-priority/priority-info.cpp
 
+        # models
+        src/models/tree-view-model.h
         src/models/tree-view-model.cpp
+        src/models/tables-list-model.h
         src/models/tables-list-model.cpp
+        src/models/stats-page-model.h
         src/models/stats-page-model.cpp
+        src/models/applicants-list-model.h
         src/models/applicants-list-model.cpp
+        src/models/entry-commisions-list-model.h
         src/models/entry-commisions-list-model.cpp
-        #########################################################
-        resources.qrc
-        src/theme-managging/theme-manager.cpp
-        src/theme-managging/theme-manager.h
-        src/tables-processing/table-converter.cpp
-        src/tables-processing/table-converter.h
-        #########################################################
+)
+
+target_include_directories(ApplicantStatsProject PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}/src/app-utils
+        ${CMAKE_CURRENT_SOURCE_DIR}/src/theme-managging
 )
 
 qt_add_qml_module(ApplicantStatsProject
         URI ApplicantStatsProjectModule
         VERSION 1.0
         NO_PLUGIN
-        QML_FILES
 
+        QML_FILES
         src/qml-gui/Main.qml
-        src/qml-gui/visual-effects/LeftTopGradient.qml
         src/qml-gui/PagesMenu.qml
         src/qml-gui/StatusBar.qml
+
+        src/qml-gui/visual-effects/LeftTopGradient.qml
 
         src/qml-gui/stats-page/StatsPage.qml
         src/qml-gui/stats-page/TablesList.qml
@@ -115,6 +118,11 @@ qt_add_qml_module(ApplicantStatsProject
         src/qml-gui/windows/NewTableSetter.qml
         src/qml-gui/windows/SettingsPage.qml
 
+        SOURCES
+        src/app-utils/settings-manager.h
+        src/app-utils/settings-manager.cpp
+        src/theme-managging/theme-manager.h
+        src/theme-managging/theme-manager.cpp
 )
 
 target_link_libraries(ApplicantStatsProject PRIVATE

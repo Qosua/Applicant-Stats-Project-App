@@ -123,7 +123,7 @@ Item {
                         NumberAnimation {
                             from: -shimmer.width
                             to: progressTrack.width
-                            duration: 2000
+                            duration: 800
                             easing.type: Easing.InOutSine
                         }
                         PauseAnimation {

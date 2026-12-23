@@ -15,7 +15,7 @@ Item {
 
         // Ручка изменения размера - как на странице статистики
         handle: Rectangle {
-            color: SplitHandle.hovered || SplitHandle.pressed ? Colors.accentColor : "transparent"
+            color: SplitHandle.hovered || SplitHandle.pressed ? ThemeManager.accentColor : "transparent"
             implicitWidth: 4
 
             Behavior on color {
@@ -25,15 +25,14 @@ Item {
             }
         }
 
-        // ---------- Левая панель: список разделов ----------
         Rectangle {
             SplitView.maximumWidth: parent.width / 2
             SplitView.minimumWidth: 200
             SplitView.preferredWidth: parent.width / 4
-            border.color: Colors.borderColor
+            border.color: ThemeManager.borderColor
             border.width: 1
             bottomLeftRadius: 10
-            color: Colors.panelColor
+            color: ThemeManager.panelColor
             topLeftRadius: 10
 
             ColumnLayout {
@@ -67,11 +66,11 @@ Item {
         Rectangle {
             SplitView.fillWidth: true
             SplitView.minimumWidth: 300
-            border.color: Colors.borderColor
+            border.color: ThemeManager.borderColor
             border.width: 1
             bottomRightRadius: 10
             clip: true
-            color: Colors.panelColor
+            color: ThemeManager.panelColor
             topRightRadius: 10
 
             StackLayout {
@@ -88,7 +87,7 @@ Item {
                     }
 
                     Label {
-                        color: Colors.textMutedColor
+                        color: ThemeManager.textMutedColor
                         font.pixelSize: 15
                         text: "Здесь пока нет настроек"
                     }
@@ -114,17 +113,17 @@ Item {
 
                             Layout.preferredHeight: 42
                             Layout.preferredWidth: 220
-                            currentIndex: Colors.currentTheme
-                            model: ["Dark", "Light", "CLion Light"]
+                            currentIndex: ThemeManager.currentTheme
+                            model: ["Темная тема", "Светлая тема", "Тема CLion"]
 
                             // Сам ComboBox
                             background: Rectangle {
-                                border.color: Colors.borderColor
-                                color: themeSelector.hovered ? Colors.surfaceHoverColor : Colors.surfaceLightColor
+                                border.color: ThemeManager.borderColor
+                                color: themeSelector.hovered ? ThemeManager.surfaceHoverColor : ThemeManager.surfaceLightColor
                                 radius: 8
                             }
                             contentItem: Text {
-                                color: Colors.textPrimaryColor
+                                color: ThemeManager.textPrimaryColor
                                 elide: Text.ElideRight
                                 font.pixelSize: 15
                                 leftPadding: 8
@@ -140,18 +139,18 @@ Item {
                                 width: themeSelector.width
 
                                 background: Rectangle {
-                                    color: parent.highlighted ? Colors.surfaceSelectedColor : parent.hovered ? Colors.surfaceHoverColor : "transparent"
+                                    color: parent.highlighted ? ThemeManager.surfaceSelectedColor : parent.hovered ? ThemeManager.surfaceHoverColor : "transparent"
                                     radius: 5
                                 }
                                 contentItem: Text {
-                                    color: Colors.textPrimaryColor
+                                    color: ThemeManager.textPrimaryColor
                                     leftPadding: 8
                                     text: modelData
                                     verticalAlignment: Text.AlignVCenter
                                 }
                             }
                             indicator: Text {
-                                color: Colors.textSecondaryColor
+                                color: ThemeManager.textSecondaryColor
                                 font.pixelSize: 12
                                 text: "▼"
                                 x: themeSelector.width - width - 12
@@ -165,8 +164,8 @@ Item {
                                 y: themeSelector.height
 
                                 background: Rectangle {
-                                    border.color: Colors.borderColor
-                                    color: Colors.panelColor
+                                    border.color: ThemeManager.borderColor
+                                    color: ThemeManager.panelColor
                                     radius: 8
                                 }
                                 contentItem: ListView {
@@ -178,7 +177,7 @@ Item {
                             }
 
                             onActivated: function (index) {
-                                Colors.setCurrentTheme(index);
+                                ThemeManager.setCurrentTheme(index);
                             }
                         }
 
@@ -208,9 +207,9 @@ Item {
         implicitHeight: 56
 
         background: Rectangle {
-            border.color: menuBtn.isChecked ? Colors.accentColor : "transparent"
+            border.color: menuBtn.isChecked ? ThemeManager.accentColor : "transparent"
             border.width: 1
-            color: menuBtn.isChecked ? Colors.surfaceSelectedColor : menuBtn.hovered ? Colors.surfaceHoverColor : "transparent"
+            color: menuBtn.isChecked ? ThemeManager.surfaceSelectedColor : menuBtn.hovered ? ThemeManager.surfaceHoverColor : "transparent"
             radius: 8
 
             Behavior on color {
@@ -224,7 +223,7 @@ Item {
                 anchors.left: parent.left
                 anchors.leftMargin: 6
                 anchors.verticalCenter: parent.verticalCenter
-                color: Colors.accentColor
+                color: ThemeManager.accentColor
                 height: menuBtn.isChecked ? parent.height - 20 : 0
                 radius: 2
                 width: 3
@@ -247,7 +246,7 @@ Item {
                 spacing: 2
 
                 Text {
-                    color: Colors.textPrimaryColor
+                    color: ThemeManager.textPrimaryColor
                     elide: Text.ElideRight
                     font.pixelSize: 15
                     font.weight: menuBtn.isChecked ? Font.DemiBold : Font.Normal
@@ -256,7 +255,7 @@ Item {
                 }
 
                 Text {
-                    color: menuBtn.isChecked ? Colors.textSecondaryColor : Colors.textMutedColor
+                    color: menuBtn.isChecked ? ThemeManager.textSecondaryColor : ThemeManager.textMutedColor
                     elide: Text.ElideRight
                     font.pixelSize: 12
                     text: menuBtn.subtitle
@@ -273,7 +272,7 @@ Item {
 
     // Заголовок раздела в правой панели
     component SectionTitle: Label {
-        color: Colors.textPrimaryColor
+        color: ThemeManager.textPrimaryColor
         font.bold: true
         font.pixelSize: 24
     }
@@ -288,7 +287,7 @@ Item {
         Label {
             Layout.alignment: Qt.AlignVCenter
             Layout.preferredWidth: 150
-            color: Colors.textSecondaryColor
+            color: ThemeManager.textSecondaryColor
             font.pixelSize: 16
             text: parent.label
         }

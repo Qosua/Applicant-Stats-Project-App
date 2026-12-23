@@ -82,7 +82,7 @@ TreeView {
             Label {
                 anchors.verticalCenter: parent.verticalCenter
                 text: treeDelegate.expanded ? "⯆" : "⯈"
-                color: Colors.accentMutedColor
+                color: ThemeManager.accentMutedColor
                 font.pixelSize: 14
             }
         }
@@ -95,14 +95,14 @@ TreeView {
                 text: model.code ?? "ОШИБКА КОДА НАПРАВЛЕНИЯ"
                 elide: Text.ElideRight
                 font.pixelSize: 14
-                color: Colors.textMutedColor
+                color: ThemeManager.textMutedColor
                 verticalAlignment: Text.AlignVCenter
                 Layout.fillHeight: true
             }
             Label {
                 text: model.display
                 elide: Text.ElideRight
-                color: Colors.textSecondaryColor
+                color: ThemeManager.textSecondaryColor
                 font.pixelSize: model.isFaculty ? 16 : 14
                 verticalAlignment: Text.AlignVCenter
                 Layout.fillHeight: true
@@ -112,7 +112,7 @@ TreeView {
                 text: model.studyForm ?? "ОШИБКА ФОРМЫ ОБУЧЕНИЯ"
                 elide: Text.ElideRight
                 font.pixelSize: 14
-                color: Colors.textInfoMutedColor
+                color: ThemeManager.textInfoMutedColor
                 verticalAlignment: Text.AlignVCenter
                 Layout.fillHeight: true
             }
@@ -121,7 +121,7 @@ TreeView {
                 text: model.studyType ?? "ОШИБКА ВИДА ОБУЧЕНИЯ"
                 elide: Text.ElideRight
                 font.pixelSize: 14
-                color: Colors.textSuccessMutedColor
+                color: ThemeManager.textSuccessMutedColor
                 verticalAlignment: Text.AlignVCenter
                 Layout.fillHeight: true
             }
@@ -155,9 +155,9 @@ TreeView {
                 }
             }
 
-            color: treeDelegate.current ? Colors.surfaceSelectedColor
-                : treeDelegate.hovered ? Colors.surfaceHoverColor
-                    : Colors.panelColor
+            color: treeDelegate.current ? ThemeManager.surfaceSelectedColor
+                : treeDelegate.hovered ? ThemeManager.surfaceHoverColor
+                    : ThemeManager.panelColor
         }
     }
 }

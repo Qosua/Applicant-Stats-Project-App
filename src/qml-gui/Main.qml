@@ -9,7 +9,7 @@ Window {
 
     property int currentPageIndex: 0
 
-    color: Colors.backgroundColor
+    color: ThemeManager.backgroundColor
     visible: true
 
     Component.onCompleted: {
@@ -20,12 +20,15 @@ Window {
 
         window.width = scr.width * 0.9;
         window.height = scr.height * 0.85;
+        window.minimumWidth = scr.width * 0.3;
+        window.minimumHeight = scr.height * 0.25;
         window.x = scr.virtualX + (scr.width - window.width) / 2;
         window.y = scr.virtualY + (scr.height - window.height) / 2;
     }
 
     LeftTopGradient {
         anchors.fill: parent
+        visible: false
     }
 
     PagesMenu {
@@ -73,7 +76,7 @@ Window {
         id: dimOverlay
 
         anchors.fill: parent
-        color: Colors.overlayColor
+        color: ThemeManager.overlayColor
         opacity: 0.45
         visible: windowManager.isMainWindowShadowed
 

@@ -50,7 +50,7 @@ Window {
     MultiEffect {
         anchors.fill: shadowSource
         shadowBlur: 1.3
-        shadowColor: Colors.overlayColor
+        shadowColor: ThemeManager.overlayColor
         shadowEnabled: true
         shadowHorizontalOffset: 9
         shadowOpacity: 0.3
@@ -63,9 +63,9 @@ Window {
 
         anchors.fill: parent
         anchors.margins: 10
-        border.color: Colors.borderColor
+        border.color: ThemeManager.borderColor
         border.width: 1
-        color: Colors.panelColor
+        color: ThemeManager.panelColor
         radius: 8
 
         ColumnLayout {
@@ -101,7 +101,7 @@ Window {
 
                     Label {
                         Layout.fillWidth: true
-                        color: Colors.textPrimaryColor
+                        color: ThemeManager.textPrimaryColor
                         font.pixelSize: 18
                         font.weight: Font.Medium
                         text: "Настройки таблицы"
@@ -120,7 +120,7 @@ Window {
             Rectangle {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 1
-                color: Colors.borderColor
+                color: ThemeManager.borderColor
             }
 
             ColumnLayout {
@@ -168,7 +168,7 @@ Window {
 
             Rectangle {
                 Layout.fillWidth: true
-                color: Colors.borderColor
+                color: ThemeManager.borderColor
                 implicitHeight: 1
             }
 
@@ -216,7 +216,7 @@ Window {
 
         signal clicked
 
-        color: cbHover.hovered ? Colors.errorHoverBgColor : "transparent"
+        color: cbHover.hovered ? ThemeManager.errorHoverBgColor : "transparent"
         implicitHeight: 36
         implicitWidth: 36
         radius: 7
@@ -229,7 +229,7 @@ Window {
 
         Text {
             anchors.centerIn: parent
-            color: cbHover.hovered ? Colors.textErrorColor : Colors.textMutedColor
+            color: cbHover.hovered ? ThemeManager.textErrorColor : ThemeManager.textMutedColor
             font.pixelSize: 18
             text: "✕"
         }
@@ -255,9 +255,9 @@ Window {
         implicitWidth: Math.max(104, btnText.implicitWidth + 34)
 
         background: Rectangle {
-            border.color: Colors.surfaceHoverColor
+            border.color: ThemeManager.surfaceHoverColor
             border.width: btn.primary ? 0 : 1
-            color: !btn.enabled ? Colors.surfaceColor : btn.primary ? (btn.down ? Colors.accentPressedColor : btn.hovered ? Colors.accentHoverColor : Colors.accentColor) : (btn.down ? Colors.surfaceColor : btn.hovered ? Colors.surfaceHoverColor : Colors.surfaceColor)
+            color: !btn.enabled ? ThemeManager.surfaceColor : btn.primary ? (btn.down ? ThemeManager.accentPressedColor : btn.hovered ? ThemeManager.accentHoverColor : ThemeManager.accentColor) : (btn.down ? ThemeManager.surfaceColor : btn.hovered ? ThemeManager.surfaceHoverColor : ThemeManager.surfaceColor)
             radius: 8
 
             Behavior on color {
@@ -269,7 +269,7 @@ Window {
         contentItem: Text {
             id: btnText
 
-            color: !btn.enabled ? Colors.textFaintColor : (btn.primary ? Colors.textOnAccentColor : Colors.textSecondaryColor)
+            color: !btn.enabled ? ThemeManager.textFaintColor : (btn.primary ? ThemeManager.textOnAccentColor : ThemeManager.textSecondaryColor)
             font.pixelSize: 14
             font.weight: btn.primary ? Font.Medium : Font.Normal
             horizontalAlignment: Text.AlignHCenter
@@ -290,7 +290,7 @@ Window {
         Label {
             Layout.alignment: Qt.AlignVCenter
             Layout.preferredWidth: 150
-            color: Colors.textSecondaryColor
+            color: ThemeManager.textSecondaryColor
             font.pixelSize: 16
             text: parent.label
         }
@@ -298,17 +298,17 @@ Window {
     component StyledField: TextField {
         id: tf
 
-        color: Colors.textPrimaryColor
+        color: ThemeManager.textPrimaryColor
         font.pixelSize: 14
         leftPadding: 12
-        placeholderTextColor: Colors.textPlaceholderColor
+        placeholderTextColor: ThemeManager.textPlaceholderColor
         rightPadding: 12
         selectByMouse: true
 
         background: Rectangle {
-            border.color: tf.activeFocus ? Colors.accentColor : (tf.hovered ? Colors.surfaceHoverColor : Colors.borderColor)
+            border.color: tf.activeFocus ? ThemeManager.accentColor : (tf.hovered ? ThemeManager.surfaceHoverColor : ThemeManager.borderColor)
             border.width: 1
-            color: tf.hovered ? Colors.surfaceHoverColor : Colors.surfaceColor
+            color: tf.hovered ? ThemeManager.surfaceHoverColor : ThemeManager.surfaceColor
             implicitHeight: 34
             radius: 8
 

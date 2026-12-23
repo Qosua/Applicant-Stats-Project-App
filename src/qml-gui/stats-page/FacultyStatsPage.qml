@@ -16,7 +16,7 @@ Item {
         visible: stats !== null
 
         Label {
-            color: Colors.textPrimaryColor
+            color: ThemeManager.textPrimaryColor
             font.pixelSize: 24
             text: facultyName
         }

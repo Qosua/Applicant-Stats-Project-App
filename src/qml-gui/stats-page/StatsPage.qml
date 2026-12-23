@@ -18,7 +18,7 @@ SplitView {
     orientation: Qt.Horizontal
 
     handle: Rectangle {
-        color: SplitHandle.hovered ? Colors.accentColor : "transparent"
+        color: SplitHandle.hovered ? ThemeManager.accentColor : "transparent"
         implicitWidth: 4
 
         Behavior on color {
@@ -40,7 +40,7 @@ SplitView {
             orientation: Qt.Vertical
 
             handle: Rectangle {
-                color: SplitHandle.hovered ? Colors.accentColor : "transparent"
+                color: SplitHandle.hovered ? ThemeManager.accentColor : "transparent"
                 implicitHeight: 5
 
                 Behavior on color {
@@ -54,9 +54,9 @@ SplitView {
                 SplitView.fillHeight: tablesList.collapsed
                 SplitView.minimumHeight: parent.height / 10
                 SplitView.preferredHeight: parent.height / 2
-                border.color: Colors.borderColor
+                border.color: ThemeManager.borderColor
                 border.width: 1
-                color: Colors.panelColor
+                color: ThemeManager.panelColor
                 topLeftRadius: 10
 
                 FacultyTreeView {
@@ -88,10 +88,10 @@ SplitView {
                 SplitView.maximumHeight: collapsed ? collapsedHeight : Number.POSITIVE_INFINITY
                 SplitView.minimumHeight: collapsed ? collapsedHeight : parent.height / 10
                 SplitView.preferredHeight: collapsed ? collapsedHeight : parent.height / 2
-                border.color: tablesList.dropped ? Colors.accentColor : Colors.borderColor
+                border.color: tablesList.dropped ? ThemeManager.accentColor : ThemeManager.borderColor
                 border.width: 1
                 bottomLeftRadius: 10
-                color: Colors.panelColor
+                color: ThemeManager.panelColor
             }
         }
     }
@@ -99,11 +99,11 @@ SplitView {
     Rectangle {
         SplitView.minimumWidth: parent.width / 10
         SplitView.preferredWidth: parent.width / (3 / 4)
-        border.color: Colors.borderColor
+        border.color: ThemeManager.borderColor
         border.width: 1
         bottomRightRadius: 10
         clip: true
-        color: Colors.panelColor
+        color: ThemeManager.panelColor
         topRightRadius: 10
 
         Rectangle {

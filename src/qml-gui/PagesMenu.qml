@@ -14,11 +14,11 @@ Rectangle {
     anchors.left: parent.left
     anchors.margins: 10
     anchors.top: parent.top
-    border.color: Colors.borderColor
+    border.color: ThemeManager.borderColor
     border.width: 1
-    color: Colors.panelColor
+    color: ThemeManager.panelColor
     radius: 10
-    width: 190
+    width: 170
 
     component MenuItem : Button {
         id: itemRoot
@@ -29,14 +29,14 @@ Rectangle {
         property string toolTipText: ""
 
         Layout.fillWidth: true
-        flat: true
+        flat: false
         hoverEnabled: true
         implicitHeight: subtitle !== "" ? 56 : 44
 
         background: Rectangle {
-            border.color: itemRoot.isActive ? Colors.accentColor : "transparent"
+            border.color: itemRoot.isActive ? ThemeManager.accentColor : "transparent"
             border.width: 1
-            color: itemRoot.isActive ? Colors.surfaceSelectedColor : itemRoot.hovered ? Colors.surfaceHoverColor : "transparent"
+            color: itemRoot.isActive ? ThemeManager.surfaceSelectedColor : itemRoot.hovered ? ThemeManager.surfaceHoverColor : "transparent"
             radius: 6
 
             Behavior on color {
@@ -50,7 +50,7 @@ Rectangle {
                 anchors.left: parent.left
                 anchors.leftMargin: 6
                 anchors.verticalCenter: parent.verticalCenter
-                color: Colors.accentColor
+                color: ThemeManager.accentColor
                 height: itemRoot.isActive ? parent.height - 20 : 0
                 radius: 2
                 width: 3
@@ -86,7 +86,7 @@ Rectangle {
 
                 ColorOverlay {
                     anchors.fill: rawIcon
-                    color: Colors.iconAltColor
+                    color: ThemeManager.iconAltColor
                     source: rawIcon
                 }
             }
@@ -96,7 +96,7 @@ Rectangle {
                 spacing: 2
 
                 Text {
-                    color: Colors.textPrimaryColor
+                    color: ThemeManager.textPrimaryColor
                     elide: Text.ElideRight
                     font.pixelSize: 15
                     font.weight: itemRoot.isActive ? Font.DemiBold : Font.Normal
@@ -105,7 +105,7 @@ Rectangle {
                 }
 
                 Text {
-                    color: itemRoot.isActive ? Colors.textSecondaryColor : Colors.textMutedColor
+                    color: itemRoot.isActive ? ThemeManager.textSecondaryColor : ThemeManager.textMutedColor
                     elide: Text.ElideRight
                     font.pixelSize: 12
                     text: itemRoot.subtitle
@@ -127,12 +127,12 @@ Rectangle {
             y: (parent.height - height) / 2
 
             background: Rectangle {
-                border.color: Colors.borderColor
-                color: Colors.cardColor
+                border.color: ThemeManager.borderColor
+                color: ThemeManager.cardColor
                 radius: 5
             }
             contentItem: Text {
-                color: Colors.textPrimaryColor
+                color: ThemeManager.textPrimaryColor
                 font.pixelSize: 14
                 text: itemRoot.toolTipText
             }
